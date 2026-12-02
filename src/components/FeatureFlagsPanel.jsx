@@ -168,7 +168,7 @@ function RuleConfig({ flag, onSave, onCancel }) {
   return <div className="mt-2 rounded-lg border border-border bg-secondary/30 p-3 space-y-2">
     <p className="text-xs font-medium">Konfiguration för {flag.label}</p>
     {known.includes(flag.key) && <button type="button" className="text-xs underline" onClick={usePreset}>Ladda säker standard</button>}
-    <textarea value={json} onChange={e=>setJson(e.target.value)} className="min-h-24 w-full rounded-md border border-input bg-background px-2 py-2 font-mono text-xs" spellCheck={false}/>
+    <textarea value={json} onChange={e=>setJson(e.target.value)} className="min-h-24 w-full rounded-xl border border-border/70 bg-card px-3 py-2.5 font-mono text-xs shadow-none focus:outline-none focus:ring-1 focus:ring-ring" spellCheck={false}/>
     {localError && <p className="text-xs text-destructive">{localError}</p>}
     <div className="flex gap-2">
       <button type="button" className="rounded-md border px-3 py-1.5 text-xs" onClick={onCancel}>Avbryt</button>

@@ -156,8 +156,8 @@ function MarketingContent() {
           <form onSubmit={saveCampaign} className="space-y-3">
             <div className="space-y-1.5"><Label>Namn</Label><Input value={campForm.name} onChange={(e) => setCampForm((s) => ({ ...s, name: e.target.value }))} required autoFocus /></div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5"><Label className="text-xs">Typ</Label><select value={campForm.type} onChange={(e) => setCampForm((s) => ({ ...s, type: e.target.value }))} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">{Object.entries(typeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
-              <div className="space-y-1.5"><Label className="text-xs">Rabattyp</Label><select value={campForm.discount_type} onChange={(e) => setCampForm((s) => ({ ...s, discount_type: e.target.value }))} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">{Object.entries(discountTypeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+              <div className="space-y-1.5"><Label className="text-xs">Typ</Label><select value={campForm.type} onChange={(e) => setCampForm((s) => ({ ...s, type: e.target.value }))} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">{Object.entries(typeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+              <div className="space-y-1.5"><Label className="text-xs">Rabattyp</Label><select value={campForm.discount_type} onChange={(e) => setCampForm((s) => ({ ...s, discount_type: e.target.value }))} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">{Object.entries(discountTypeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
             </div>
             <div className="space-y-1.5"><Label className="text-xs">Rabattvärde</Label><Input type="number" value={campForm.discount_value} onChange={(e) => setCampForm((s) => ({ ...s, discount_value: Number(e.target.value) }))} min="0" /></div>
             <div className="grid grid-cols-2 gap-3">
@@ -176,7 +176,7 @@ function MarketingContent() {
           <form onSubmit={saveCode} className="space-y-3">
             <div className="space-y-1.5"><Label>Kod</Label><Input value={codeForm.code} onChange={(e) => setCodeForm((s) => ({ ...s, code: e.target.value.toUpperCase() }))} required autoFocus placeholder="t.ex. SOMMAR20" /></div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5"><Label className="text-xs">Rabattyp</Label><select value={codeForm.discount_type} onChange={(e) => setCodeForm((s) => ({ ...s, discount_type: e.target.value }))} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm"><option value="percent">Procent</option><option value="amount">Belopp (kr)</option></select></div>
+              <div className="space-y-1.5"><Label className="text-xs">Rabattyp</Label><select value={codeForm.discount_type} onChange={(e) => setCodeForm((s) => ({ ...s, discount_type: e.target.value }))} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring"><option value="percent">Procent</option><option value="amount">Belopp (kr)</option></select></div>
               <div className="space-y-1.5"><Label className="text-xs">Rabattvärde</Label><Input type="number" value={codeForm.discount_value} onChange={(e) => setCodeForm((s) => ({ ...s, discount_value: Number(e.target.value) }))} min="0" /></div>
             </div>
             <div className="grid grid-cols-2 gap-3">

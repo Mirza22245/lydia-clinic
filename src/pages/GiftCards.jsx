@@ -125,7 +125,7 @@ function GiftCardsContent() {
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5"><Label className="text-xs">Typ</Label><select value={form.type} onChange={set("type")} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">{Object.entries(typeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+              <div className="space-y-1.5"><Label className="text-xs">Typ</Label><select value={form.type} onChange={set("type")} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">{Object.entries(typeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
               <div className="space-y-1.5"><Label className="text-xs">Namn</Label><Input value={form.name} onChange={set("name")} placeholder="t.ex. 500 kr presentkort" /></div>
             </div>
             {form.type === "klippkort" ? (

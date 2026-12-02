@@ -93,20 +93,20 @@ export default function Compliance() {
               <Field label="Ansvarig" value={form.responsible_person} onChange={v => setForm({...form,responsible_person:v})} />
             </>}
             {form.type === "qualification" && <>
-              <div><Label>Personal</Label><select value={form.staff_id} onChange={e => { const s=staff.find(x=>x.id===e.target.value); setForm({...form,staff_id:e.target.value,staff_name:s?.name||""}); }} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"><option value="">Välj</option>{staff.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
+              <div><Label>Personal</Label><select value={form.staff_id} onChange={e => { const s=staff.find(x=>x.id===e.target.value); setForm({...form,staff_id:e.target.value,staff_name:s?.name||""}); }} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none focus:outline-none focus:ring-1 focus:ring-ring"><option value="">Välj</option>{staff.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
               <Field label="Kompetens / utbildning" value={form.qualification_type} onChange={v => setForm({...form,qualification_type:v})} required />
               <Field label="Utfärdare" value={form.issuer} onChange={v => setForm({...form,issuer:v})} />
               <Field label="Utfärdad" type="date" value={form.issue_date} onChange={v => setForm({...form,issue_date:v})} />
               <Field label="Giltig till" type="date" value={form.expiry_date} onChange={v => setForm({...form,expiry_date:v})} />
-              <div><Label>Status</Label><select value={form.status} onChange={e=>setForm({...form,status:e.target.value})} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"><option value="active">Aktiv</option><option value="pending">Pågående</option><option value="expired">Utgången</option></select></div>
+              <div><Label>Status</Label><select value={form.status} onChange={e=>setForm({...form,status:e.target.value})} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none focus:outline-none focus:ring-1 focus:ring-ring"><option value="active">Aktiv</option><option value="pending">Pågående</option><option value="expired">Utgången</option></select></div>
             </>}
             {form.type === "check" && <>
-              <div><Label>Utrustning</Label><select value={form.equipment_id} onChange={e=>{const x=equipment.find(q=>q.id===e.target.value);setForm({...form,equipment_id:e.target.value,equipment_name:x?.name||""})}} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"><option value="">Välj</option>{equipment.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></div>
+              <div><Label>Utrustning</Label><select value={form.equipment_id} onChange={e=>{const x=equipment.find(q=>q.id===e.target.value);setForm({...form,equipment_id:e.target.value,equipment_name:x?.name||""})}} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none focus:outline-none focus:ring-1 focus:ring-ring"><option value="">Välj</option>{equipment.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></div>
               <Field label="Kontrolltyp" value={form.check_type} onChange={v=>setForm({...form,check_type:v})} required />
               <Field label="Kontrolldatum" type="date" value={form.check_date} onChange={v=>setForm({...form,check_date:v})} />
               <Field label="Nästa kontroll" type="date" value={form.next_check_date} onChange={v=>setForm({...form,next_check_date:v})} />
               <Field label="Ansvarig" value={form.responsible_person} onChange={v=>setForm({...form,responsible_person:v})} />
-              <div><Label>Resultat</Label><select value={form.result} onChange={e=>setForm({...form,result:e.target.value})} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"><option value="ok">OK</option><option value="action_required">Åtgärd krävs</option><option value="failed">Underkänd</option></select></div>
+              <div><Label>Resultat</Label><select value={form.result} onChange={e=>setForm({...form,result:e.target.value})} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none focus:outline-none focus:ring-1 focus:ring-ring"><option value="ok">OK</option><option value="action_required">Åtgärd krävs</option><option value="failed">Underkänd</option></select></div>
             </>}
             <div className="sm:col-span-2 flex justify-end gap-2"><Button type="button" variant="ghost" onClick={()=>setForm(null)}>Avbryt</Button><Button type="submit" disabled={saving}>{saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Spara</Button></div>
           </form>

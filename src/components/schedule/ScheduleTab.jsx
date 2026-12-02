@@ -162,7 +162,7 @@ export default function ScheduleTab() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <select value={selectedStaff} onChange={(e) => setSelectedStaff(e.target.value)} className="h-9 rounded-md border border-input bg-background px-3 text-sm font-medium">
+          <select value={selectedStaff} onChange={(e) => setSelectedStaff(e.target.value)} className="h-11 rounded-xl border border-border/70 bg-card px-3.5 text-sm font-medium shadow-none focus:outline-none focus:ring-1 focus:ring-ring">
             {staff.map((s) => <option key={s.id} value={s.name}>{s.name}</option>)}
           </select>
           <div className="flex rounded-full bg-secondary p-1">
@@ -194,7 +194,7 @@ export default function ScheduleTab() {
                     <div className="mt-4 space-y-3">
                       <div><Label className="text-xs">Start</Label><Input type="time" value={value.start_time} onChange={(e) => setWeekForm((x) => ({ ...x, [d.value]: { ...x[d.value], start_time: e.target.value } }))} /></div>
                       <div><Label className="text-xs">Slut</Label><Input type="time" value={value.end_time} onChange={(e) => setWeekForm((x) => ({ ...x, [d.value]: { ...x[d.value], end_time: e.target.value } }))} /></div>
-                      <div><Label className="text-xs">Rum</Label><select value={value.room_id} onChange={(e) => setWeekForm((x) => ({ ...x, [d.value]: { ...x[d.value], room_id: e.target.value } }))} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"><option value="">Inget</option>{rooms.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select></div>
+                      <div><Label className="text-xs">Rum</Label><select value={value.room_id} onChange={(e) => setWeekForm((x) => ({ ...x, [d.value]: { ...x[d.value], room_id: e.target.value } }))} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none focus:outline-none focus:ring-1 focus:ring-ring"><option value="">Inget</option>{rooms.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select></div>
                     </div>
                   )}
                 </div>
@@ -263,7 +263,7 @@ export default function ScheduleTab() {
               <div><Label>Start</Label><Input type="time" value={editingDay.start_time} onChange={(e) => setEditingDay((x) => ({ ...x, start_time: e.target.value }))} /></div>
               <div><Label>Slut</Label><Input type="time" value={editingDay.end_time} onChange={(e) => setEditingDay((x) => ({ ...x, end_time: e.target.value }))} /></div>
             </div>
-            <div className="mt-3"><Label>Rum</Label><select value={editingDay.room_id} onChange={(e) => setEditingDay((x) => ({ ...x, room_id: e.target.value }))} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"><option value="">Inget</option>{rooms.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select></div>
+            <div className="mt-3"><Label>Rum</Label><select value={editingDay.room_id} onChange={(e) => setEditingDay((x) => ({ ...x, room_id: e.target.value }))} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none focus:outline-none focus:ring-1 focus:ring-ring"><option value="">Inget</option>{rooms.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select></div>
             <div className="mt-5 flex justify-end gap-2"><Button variant="ghost" onClick={() => setEditingDay(null)}>Avbryt</Button><Button onClick={saveDay} disabled={savingDay}>{savingDay ? <Loader2 className="h-4 w-4 animate-spin" /> : "Spara datum"}</Button></div>
           </div>
         </div>

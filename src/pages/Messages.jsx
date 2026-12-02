@@ -138,7 +138,7 @@ function MessagesContent() {
           <form onSubmit={send} className="space-y-3">
             <div className="space-y-1.5">
               <Label>Kund</Label>
-              <select value={form.customer_id} onChange={(e) => setForm((s) => ({ ...s, customer_id: e.target.value }))} required className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">
+              <select value={form.customer_id} onChange={(e) => setForm((s) => ({ ...s, customer_id: e.target.value }))} required className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">
                 <option value="">Välj kund...</option>
                 {customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>

@@ -164,7 +164,7 @@ export default function HealthDeclarationConsentForm({ customer, bookings = [], 
         {bookings.length > 0 && (
           <div className="mt-3 space-y-1.5">
             <Label className="text-xs">Koppla till bokning (valfritt)</Label>
-            <select value={form.booking_id} onChange={set("booking_id")} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">
+            <select value={form.booking_id} onChange={set("booking_id")} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">
               <option value="">— Ingen specifik bokning —</option>
               {bookings.map((b) => (
                 <option key={b.id} value={b.id}>{b.treatment_name} — {new Date(b.start_time).toLocaleDateString("sv-SE")}</option>

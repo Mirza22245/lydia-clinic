@@ -78,7 +78,7 @@ export default function ClinicOperations() {
         {mod.fields.map(([key,label]) => <div key={key} className={key==="content"||key==="description"||key==="action_taken"||key==="follow_up"||key==="template"||key==="notes" ? "sm:col-span-2" : ""}>
           <Label>{label}</Label>
           {(key==="content"||key==="description"||key==="action_taken"||key==="follow_up"||key==="template"||key==="notes") ?
-            <textarea className="mt-1 min-h-24 w-full rounded-md border border-input bg-background px-3 py-2 text-sm" value={form[key]||""} onChange={e=>setForm({...form,[key]:e.target.value})}/> :
+            <textarea className="mt-1 min-h-24 w-full rounded-xl border border-border/70 bg-card px-3.5 py-2.5 text-sm shadow-none focus:outline-none focus:ring-1 focus:ring-ring" value={form[key]||""} onChange={e=>setForm({...form,[key]:e.target.value})}/> :
             <Input className="mt-1" value={form[key]||""} onChange={e=>setForm({...form,[key]:e.target.value})}/>
           }
         </div>)}

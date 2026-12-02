@@ -307,14 +307,14 @@ export default function Journals() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="customer_id">Kund</Label>
-                <select id="customer_id" value={form.customer_id} onChange={set("customer_id")} required className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm">
+                <select id="customer_id" value={form.customer_id} onChange={set("customer_id")} required className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">
                   <option value="">Välj kund…</option>
                   {customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="treatment_id">Behandling</Label>
-                <select id="treatment_id" value={form.treatment_id} onChange={set("treatment_id")} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm">
+                <select id="treatment_id" value={form.treatment_id} onChange={set("treatment_id")} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">
                   <option value="">Ingen behandling</option>
                   {treatments.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
                 </select>

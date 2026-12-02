@@ -91,8 +91,8 @@ export default function ComplicationPanel({ customerId, customerName }) {
           <DialogHeader><DialogTitle>Ny komplikation / avvikelse</DialogTitle></DialogHeader>
           <form onSubmit={save} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1"><Label className="text-xs">Typ</Label><select value={form.complication_type} onChange={set("complication_type")} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">{Object.entries(typeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
-              <div className="space-y-1"><Label className="text-xs">Svårighetsgrad</Label><select value={form.severity} onChange={set("severity")} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">{Object.entries(severityLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+              <div className="space-y-1"><Label className="text-xs">Typ</Label><select value={form.complication_type} onChange={set("complication_type")} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">{Object.entries(typeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+              <div className="space-y-1"><Label className="text-xs">Svårighetsgrad</Label><select value={form.severity} onChange={set("severity")} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">{Object.entries(severityLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1"><Label className="text-xs">Datum</Label><Input type="datetime-local" value={form.date} onChange={set("date")} required /></div>
@@ -105,7 +105,7 @@ export default function ComplicationPanel({ customerId, customerName }) {
               <div className="space-y-1"><Label className="text-xs">Uppföljningsdatum</Label><Input type="date" value={form.follow_up_date} onChange={set("follow_up_date")} /></div>
             </div>
             <div className="space-y-1"><Label className="text-xs">Resultat</Label><Input value={form.outcome} onChange={set("outcome")} /></div>
-            <div className="space-y-1"><Label className="text-xs">Rapporteringsstatus</Label><select value={form.reporting_status} onChange={set("reporting_status")} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">{Object.entries(reportingLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+            <div className="space-y-1"><Label className="text-xs">Rapporteringsstatus</Label><select value={form.reporting_status} onChange={set("reporting_status")} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">{Object.entries(reportingLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
             <div className="flex justify-end gap-2 pt-2"><Button type="button" variant="ghost" onClick={() => setOpen(false)}>Avbryt</Button><Button type="submit" disabled={saving}>{saving && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}Spara</Button></div>
           </form>
         </DialogContent>

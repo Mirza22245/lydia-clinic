@@ -166,7 +166,7 @@ function ProductsContent() {
               <div className="space-y-1.5"><Label className="text-xs">Kategori</Label><Input value={form.category} onChange={set("category")} placeholder="t.ex. Toxin, Filler" /></div>
             </div>
             <div className="grid grid-cols-3 gap-3">
-              <div className="space-y-1.5"><Label className="text-xs">Enhet</Label><select value={form.unit} onChange={set("unit")} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">{Object.entries(unitLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+              <div className="space-y-1.5"><Label className="text-xs">Enhet</Label><select value={form.unit} onChange={set("unit")} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">{Object.entries(unitLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
               <div className="space-y-1.5"><Label className="text-xs">Lagersaldo</Label><Input type="number" value={form.stock_quantity} onChange={set("stock_quantity")} /></div>
               <div className="space-y-1.5"><Label className="text-xs">Min. lager</Label><Input type="number" value={form.min_stock} onChange={set("min_stock")} /></div>
             </div>

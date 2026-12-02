@@ -113,7 +113,7 @@ export default function TimeOffTab() {
           <form onSubmit={save} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="staff_name">Behandlare</Label>
-              <select id="staff_name" value={form.staff_name} onChange={set("staff_name")} required className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm">
+              <select id="staff_name" value={form.staff_name} onChange={set("staff_name")} required className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">
                 <option value="">Välj behandlare…</option>
                 {staff.map((s) => <option key={s.id} value={s.name}>{s.name}</option>)}
               </select>
@@ -124,7 +124,7 @@ export default function TimeOffTab() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="type">Typ</Label>
-              <select id="type" value={form.type} onChange={set("type")} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm">
+              <select id="type" value={form.type} onChange={set("type")} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">
                 {Object.entries(typeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </div>
