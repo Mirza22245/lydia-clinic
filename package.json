@@ -12,7 +12,8 @@
     "typecheck": "tsc -p ./jsconfig.json",
     "preview": "vite preview",
     "start": "node server/src/index.js",
-    "check:system": "node server/scripts/check-system.mjs"
+    "check:system": "node server/scripts/check-system.mjs",
+    "verify": "npm run check:system && npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^17.0.0",
@@ -111,5 +112,6 @@
   "engines": {
     "node": ">=20 <21",
     "npm": ">=10 <12"
-  }
+  },
+  "prepare": "node scripts/install-git-hooks.mjs"
 }
