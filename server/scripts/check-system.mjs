@@ -8,8 +8,20 @@ const fail = (msg) => { console.error('[system-check] FAIL:', msg); process.exit
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 
 const pkg = JSON.parse(read('package.json'));
-for (const dep of ['@base44/sdk', '@base44/vite-plugin']) {
-  if (pkg.dependencies?.[dep] || pkg.devDependencies?.[dep]) fail(`Unused Base44 runtime dependency remains: ${dep}`);
+
+// Base44 remains the development/build environment. The portable Express build
+// uses the local SDK shim and Vite aliases; the packages must not be rejected
+// merely because they are retained for the Base44 builder workspace.
+const viteConfig = read('vite.config.js');
+const portableClient = read('src/lib/api.js');
+if (!viteConfig.includes("base44Client") || !viteConfig.includes("lib/api.js")) {
+  fail('Portable frontend alias for the Base44 client is missing');
+}
+if (!portableClient.includes("const API =") || !portableClient.includes("credentials: 'include'")) {
+  fail('Portable frontend API client contract is incomplete');
+}
+if (!pkg.dependencies?.['@base44/sdk'] || !pkg.dependencies?.['@base44/vite-plugin']) {
+  fail('Base44 builder dependencies are missing from the development workspace');
 }
 
 const entitiesDir = path.join(root, 'base44/entities');
@@ -43,7 +55,7 @@ scanNodeFiles(serverSrc);
 for (const file of serverSyntaxFiles) {
   const check = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
   if (check.status !== 0) {
-    const detail = (check.stderr || check.stdout || '').trim().split('\\n').slice(-8).join('\\n');
+    const detail = (check.stderr || check.stdout || '').trim().split('\n').slice(-8).join('\n');
     fail(`Node syntax error in ${path.relative(root, file)}\\n${detail}`);
   }
 }
