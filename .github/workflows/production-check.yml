@@ -1,4 +1,4 @@
-name: Lydia production check
+name: Lydia CI
 
 on:
   push:
@@ -7,22 +7,33 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
-  group: lydia-production-check
+  group: lydia-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
+  verify:
+    name: System, lint, types and production build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-      - run: npm install --no-audit --no-fund
-      - run: npm run check:system
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run build
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Verify system contracts
+        run: npm run check:system
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Production build
+        run: npm run build
