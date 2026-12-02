@@ -58,27 +58,28 @@ function ReviewsContent() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight font-heading">Recensioner</h1>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Tillväxt</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Recensioner</h1>
         <p className="text-sm text-muted-foreground">Kundrecensioner och betyg. Publicera för att visa på bokningssidan.</p>
       </div>
 
       <div className="grid grid-cols-3 gap-4">
-        <div className="rounded-xl border border-border bg-card p-4 text-center">
-          <p className="text-2xl font-semibold font-heading">{avgRating}</p>
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-4 text-center">
+          <p className="font-heading text-3xl font-semibold tabular-nums">{avgRating}</p>
           <p className="text-xs text-muted-foreground">Snittbetyg</p>
         </div>
-        <div className="rounded-xl border border-border bg-card p-4 text-center">
-          <p className="text-2xl font-semibold font-heading">{items.length}</p>
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-4 text-center">
+          <p className="font-heading text-3xl font-semibold tabular-nums">{items.length}</p>
           <p className="text-xs text-muted-foreground">Totalt</p>
         </div>
-        <div className="rounded-xl border border-border bg-card p-4 text-center">
-          <p className="text-2xl font-semibold font-heading">{items.filter((r) => r.published).length}</p>
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-4 text-center">
+          <p className="font-heading text-3xl font-semibold tabular-nums">{items.filter((r) => r.published).length}</p>
           <p className="text-xs text-muted-foreground">Publicerade</p>
         </div>
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
           <Star className="mx-auto w-8 h-8 text-muted-foreground" />
           <p className="mt-2 font-medium">Inga recensioner</p>
           <p className="mt-1 text-sm text-muted-foreground">Kunder kan lämna recensioner efter genomförda behandlingar.</p>
@@ -86,7 +87,7 @@ function ReviewsContent() {
       ) : (
         <div className="space-y-3">
           {items.map((r) => (
-            <div key={r.id} className="rounded-xl border border-border bg-card p-4">
+            <div key={r.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">

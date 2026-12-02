@@ -127,7 +127,8 @@ export default function Treatments() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Behandlingar</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Klinik</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Behandlingar</h1>
           <p className="text-sm text-muted-foreground">Definiera behandlingar, priser och bokningsregler.</p>
         </div>
         <Button size="sm" onClick={openCreate}><Plus className="w-4 h-4 mr-1" />Ny behandling</Button>
@@ -136,7 +137,7 @@ export default function Treatments() {
       {loading ? (
         <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
           <p className="font-medium">Inga behandlingar</p>
           <p className="mt-1 text-sm text-muted-foreground">Lägg till din första behandling.</p>
         </div>
@@ -145,7 +146,7 @@ export default function Treatments() {
           {items.map((t) => {
             const badges = ruleBadges(t);
             return (
-              <div key={t.id} className="rounded-xl border border-border bg-card p-4">
+              <div key={t.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{t.name}</p>
@@ -197,7 +198,7 @@ export default function Treatments() {
               <p className="text-xs text-muted-foreground">För injektionsbehandlingar kräver IVO åldersgräns 18+, betänketid och samtycke efter betänketid.</p>
               <div className="space-y-1.5">
                 <Label htmlFor="treatment_type" className="text-xs">Behandlingstyp</Label>
-                <select id="treatment_type" value={form.treatment_type} onChange={set("treatment_type")} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">
+                <select id="treatment_type" value={form.treatment_type} onChange={set("treatment_type")} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">
                   <option value="annan">Annan</option>
                   <option value="injektion">Injektion</option>
                   <option value="kirurgi">Kirurgi</option>
@@ -217,7 +218,7 @@ export default function Treatments() {
               <p className="text-xs text-muted-foreground">Systemet kontrollerar automatiskt ålder och väntetid vid bokning. Övriga krav visas för kunden och måste kompletteras i kundportalen innan behandling.</p>
               <div className="space-y-2 rounded-md bg-muted/40 p-3">
                 <Label htmlFor="consent_mode">Samtycke vid bokning</Label>
-                <select id="consent_mode" value={form.consent_mode || "simple"} onChange={set("consent_mode")} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">
+                <select id="consent_mode" value={form.consent_mode || "simple"} onChange={set("consent_mode")} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">
                   <option value="none">Inget extra bokningssamtycke</option>
                   <option value="simple">Kort text med kryssruta</option>
                   <option value="full">Fullständigt samtycke i kundportalen</option>

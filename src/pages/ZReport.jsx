@@ -85,7 +85,8 @@ export default function ZReport() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Z-rapport</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Ekonomi</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Z-rapport</h1>
           <p className="text-sm text-muted-foreground">Dagsavslut — sammanställning av dagens betalningar för bokföringen.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -116,12 +117,12 @@ export default function ZReport() {
             ].map((k) => {
               const Icon = k.icon;
               return (
-                <div key={k.label} className="rounded-xl border border-border bg-card p-5">
+                <div key={k.label} className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
                     <Icon className="w-5 h-5" />
                   </div>
                   <p className="mt-3 text-sm text-muted-foreground">{k.label}</p>
-                  <p className="mt-1 text-2xl font-semibold tabular-nums font-heading">{k.value}{k.suffix}</p>
+                  <p className="mt-1 font-heading text-3xl font-semibold tabular-nums">{k.value}{k.suffix}</p>
                 </div>
               );
             })}
@@ -129,7 +130,7 @@ export default function ZReport() {
 
           <div className="grid gap-4 lg:grid-cols-2 print:block">
             {/* Per betalningsmetod */}
-            <div className="rounded-xl border border-border bg-card">
+            <div className="rounded-2xl border border-border/70 bg-card shadow-soft">
               <div className="border-b border-border px-5 py-4">
                 <h2 className="font-medium">Per betalningsmetod</h2>
               </div>
@@ -167,7 +168,7 @@ export default function ZReport() {
             </div>
 
             {/* Momssammanställning */}
-            <div className="rounded-xl border border-border bg-card">
+            <div className="rounded-2xl border border-border/70 bg-card shadow-soft">
               <div className="border-b border-border px-5 py-4">
                 <h2 className="font-medium">Momssammanställning</h2>
               </div>
@@ -195,7 +196,7 @@ export default function ZReport() {
           </div>
 
           {/* Transaktionslista */}
-          <div className="rounded-xl border border-border bg-card">
+          <div className="rounded-2xl border border-border/70 bg-card shadow-soft">
             <div className="border-b border-border px-5 py-4">
               <h2 className="font-medium">Transaktioner ({payments.length})</h2>
             </div>

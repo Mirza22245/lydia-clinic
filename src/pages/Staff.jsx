@@ -133,36 +133,37 @@ export default function Staff() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Personal</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Organisation</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Personal</h1>
           <p className="text-sm text-muted-foreground">Hantera anställda och deras roller.</p>
         </div>
         <Button size="sm" onClick={openCreate}><Plus className="w-4 h-4 mr-1" />Lägg till personal</Button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-border bg-card p-5">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
           <p className="text-sm text-muted-foreground">Total personal</p>
-          <p className="mt-1 text-2xl font-semibold font-heading">{items.length}</p>
+          <p className="mt-1 font-heading text-3xl font-semibold tabular-nums">{items.length}</p>
         </div>
-        <div className="rounded-xl border border-border bg-card p-5">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
           <p className="text-sm text-muted-foreground">Aktiva</p>
-          <p className="mt-1 text-2xl font-semibold font-heading">{activeCount}</p>
+          <p className="mt-1 font-heading text-3xl font-semibold tabular-nums">{activeCount}</p>
         </div>
-        <div className="rounded-xl border border-border bg-card p-5">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
           <p className="text-sm text-muted-foreground">Administratörer</p>
-          <p className="mt-1 text-2xl font-semibold font-heading">{adminCount}</p>
+          <p className="mt-1 font-heading text-3xl font-semibold tabular-nums">{adminCount}</p>
         </div>
       </div>
 
       {loading ? (
         <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
           <p className="font-medium">Ingen personal</p>
           <p className="mt-1 text-sm text-muted-foreground">Lägg till din första medarbetare.</p>
         </div>
       ) : (
-        <div className="rounded-xl border border-border bg-card divide-y divide-border">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft divide-y divide-border">
           {items.map((s) => {
             const perms = getPermissions(s);
             const granted = PERMISSION_AREAS.filter((a) => perms[a.key]).length;

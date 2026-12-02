@@ -9,6 +9,8 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 
 const pkg = JSON.parse(read('package.json'));
 
+// Base44 SDK packages may remain in package.json for builder compatibility.
+// The production Vite configuration is independently checked by the build step.
 // Base44 remains the development/build environment. The portable Express build
 // uses the local SDK shim and Vite aliases; the packages must not be rejected
 // merely because they are retained for the Base44 builder workspace.

@@ -198,7 +198,7 @@ export default function PublicBooking() {
   if (confirmation) {
     return (
       <div className="min-h-screen bg-[#f8f6f1] text-[#171714]">
-        <header className="border-b border-black/10 bg-white/80">
+        <header className="border-b border-border bg-card/90">
           <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4 sm:px-6">
             <p className="font-heading text-lg font-semibold tracking-tight">{init.clinic.brand_name || init.clinic.name}</p>
             <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium", confirmation.status === "confirmed" ? "bg-[#e8eee4] text-[#52634c]" : "bg-amber-50 text-amber-800")}><CheckCircle2 className="h-3.5 w-3.5" /> {confirmation.status === "confirmed" ? "Bokning klar" : "Inväntar bekräftelse"}</span>
@@ -208,7 +208,7 @@ export default function PublicBooking() {
           <CheckCircle2 className={cn("mx-auto mb-4 w-12 h-12", confirmation.status === "confirmed" ? "text-emerald-500" : "text-amber-600")} />
           <h1 className="text-2xl font-semibold font-heading">{confirmation.status === "confirmed" ? "Bokning bekräftad!" : confirmation.status === "payment_verification" ? "Vi verifierar din betalning" : "Tack – din bokningsförfrågan är skickad"}</h1>
           <p className="mt-2 text-muted-foreground">{confirmation.status === "confirmed" ? "Din tid är nu bokad." : confirmation.status === "payment_verification" ? "Betalningen har skickats för verifiering. Vi skickar en bekräftelse via e-post när betalningen har kontrollerats." : "Din tid är inte bekräftad ännu. Kliniken behöver godkänna bokningen innan den blir definitiv. Du får besked via e-post."} Eventuella hälsouppgifter, formulär och samtycken behöver hanteras före behandlingen.</p>
-          <div className="mx-auto mt-6 max-w-sm rounded-xl border border-border bg-card p-5 text-left">
+          <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-border/70 bg-card shadow-soft p-5 text-left">
             <p className="font-medium">{confirmation.treatment_name}</p>
             <p className="text-sm text-muted-foreground">{fmtFull(confirmation.start_time)}</p>
             <p className="text-sm text-muted-foreground">Behandlare: {confirmation.staff_name}</p>
@@ -233,18 +233,18 @@ export default function PublicBooking() {
 
   return (
     <div className="min-h-screen bg-[#f8f6f1] pb-8 text-[#171714]">
-      <header className="sticky top-0 z-30 border-b border-black/10 bg-[#f8f6f1]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-border bg-[#f8f6f1]/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <a href="/" className="min-w-0">
             <p className="truncate font-heading text-lg font-semibold tracking-tight">{init.clinic.brand_name || init.clinic.name}</p>
             <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">Onlinebokning</p>
           </a>
-          <a href="/login" className="shrink-0 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold transition hover:bg-black/5 sm:text-sm">Logga in</a>
+          <a href="/login" className="shrink-0 rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold transition hover:bg-black/5 sm:text-sm">Logga in</a>
         </div>
       </header>
 
       <div className="mx-auto max-w-3xl px-4 pt-5 sm:px-6 sm:pt-8">
-        <div className="rounded-2xl border border-black/10 bg-white p-3 shadow-sm sm:p-4">
+        <div className="rounded-2xl border border-border bg-card p-3 shadow-sm sm:p-4">
         <div className="mb-3 flex items-center justify-between gap-3">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-black/45">Steg {Math.min(step, 4)} av 4</p>
           <p className="truncate text-xs font-medium text-black/65">{pendingBooking && step === 5 ? "Betalning" : steps[Math.min(step - 1, 3)]?.label || "Bokning"}</p>
@@ -262,12 +262,12 @@ export default function PublicBooking() {
                   onClick={() => s.n < step && setStep(s.n)}
                   className={cn("flex items-center gap-2", s.n < step ? "cursor-pointer" : "cursor-default")}
                 >
-                  <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs font-medium transition-colors sm:h-9 sm:w-9", active ? "border-[#171714] bg-[#171714] text-white" : done ? "border-[#65735d] bg-[#65735d] text-white" : "border-black/10 bg-[#f8f6f1] text-black/35")}>
+                  <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs font-medium transition-colors sm:h-9 sm:w-9", active ? "border-[#171714] bg-[#171714] text-white" : done ? "border-[#718a78] bg-[#718a78] text-white" : "border-border bg-[#f8f6f1] text-black/35")}>
                     {done ? <Check className="h-4 w-4" /> : <Icon className="h-4 w-4" />}
                   </span>
-                  <span className={cn("hidden text-sm sm:block", active ? "font-semibold text-[#171714]" : done ? "text-[#65735d]" : "text-black/40")}>{s.label}</span>
+                  <span className={cn("hidden text-sm sm:block", active ? "font-semibold text-[#171714]" : done ? "text-[#718a78]" : "text-black/40")}>{s.label}</span>
                 </button>
-                {i < steps.length - 1 && <div className={cn("h-px flex-1", step > s.n ? "bg-[#65735d]" : "bg-black/10")} />}
+                {i < steps.length - 1 && <div className={cn("h-px flex-1", step > s.n ? "bg-[#718a78]" : "bg-black/10")} />}
               </React.Fragment>
             );
           })}
@@ -280,7 +280,7 @@ export default function PublicBooking() {
       <main className="mx-auto max-w-3xl px-4 py-5 sm:px-6 sm:py-7">
         {step === 1 && (
           <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#65735d]">Välkommen</p>
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#718a78]">Välkommen</p>
             <h2 className="mb-2 font-heading text-2xl font-semibold tracking-tight sm:text-3xl">Vad vill du boka?</h2>
             <p className="mb-5 max-w-xl text-sm leading-6 text-black/55 sm:text-base">Välj en behandling för att se tillgängliga tider och hitta det som passar dig.</p>
             {init.treatments.length === 0 ? (
@@ -288,13 +288,13 @@ export default function PublicBooking() {
             ) : (
               <div className="grid gap-3 sm:grid-cols-2">
                 {init.treatments.map((t) => (
-                  <button key={t.id} type="button" onClick={() => pickTreatment(t)} className={cn("group relative flex min-h-[132px] w-full flex-col rounded-2xl border border-black/10 bg-white p-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#65735d]/60 hover:shadow-md active:scale-[0.99] sm:p-5", treatment?.id === t.id && "border-[#65735d] ring-2 ring-[#65735d]/15")}>
-                    <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#eef1e9] text-[#65735d]"><Sparkles className="h-5 w-5" /></span>
+                  <button key={t.id} type="button" onClick={() => pickTreatment(t)} className={cn("group relative flex min-h-[132px] w-full flex-col rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#718a78]/60 hover:shadow-md active:scale-[0.99] sm:p-5", treatment?.id === t.id && "border-[#718a78] ring-2 ring-[#718a78]/15")}>
+                    <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#eef2ed] text-[#718a78]"><Sparkles className="h-5 w-5" /></span>
                     <span className="pr-5 font-semibold leading-snug">{t.name}</span>
                     {t.description && <span className="mt-1.5 line-clamp-2 text-sm leading-5 text-black/55">{t.description}</span>}
                     <span className="mt-auto flex w-full items-center justify-between gap-2 pt-4 text-sm">
                       <span className="text-black/50">{t.duration || 30} min</span>
-                      <span className="font-semibold">{t.price != null ? `${t.price.toLocaleString("sv-SE")} kr` : "Pris vid konsultation"} <span className="ml-1 text-[#65735d]">→</span></span>
+                      <span className="font-semibold">{t.price != null ? `${t.price.toLocaleString("sv-SE")} kr` : "Pris vid konsultation"} <span className="ml-1 text-[#718a78]">→</span></span>
                     </span>
                   </button>
                 ))}
@@ -312,8 +312,8 @@ export default function PublicBooking() {
             ) : (
               <div className="grid gap-3 sm:grid-cols-2">
                 {eligibleStaff.map((s) => (
-                  <button key={s.id} type="button" onClick={() => pickStaff(s)} className={cn("flex min-h-[84px] items-center gap-3 rounded-2xl border border-black/10 bg-white p-4 text-left shadow-sm transition hover:border-[#65735d]/60 hover:shadow-md", staff?.id === s.id && "border-[#65735d] ring-2 ring-[#65735d]/15")}>
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#eef1e9] text-[#65735d]"><User className="h-5 w-5" /></span>
+                  <button key={s.id} type="button" onClick={() => pickStaff(s)} className={cn("flex min-h-[84px] items-center gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition hover:border-[#718a78]/60 hover:shadow-md", staff?.id === s.id && "border-[#718a78] ring-2 ring-[#718a78]/15")}>
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#eef2ed] text-[#718a78]"><User className="h-5 w-5" /></span>
                     <div>
                       <p className="font-medium">{s.name}</p>
                       {s.title && <p className="text-sm text-muted-foreground">{s.title}</p>}
@@ -330,7 +330,7 @@ export default function PublicBooking() {
           <div>
             <h2 className="mb-2 font-heading text-2xl font-semibold tracking-tight sm:text-3xl">Hitta en tid som passar</h2>
             <p className="mb-5 text-sm leading-6 text-black/55">Välj datum och sedan en av de lediga tiderna.</p>
-            <div className="mb-4 rounded-xl border border-border bg-card p-3 text-sm">
+            <div className="mb-4 rounded-2xl border border-border/70 bg-card shadow-soft p-3 text-sm">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="truncate font-medium">{treatment?.name}</p>
@@ -353,7 +353,7 @@ export default function PublicBooking() {
               <div className="space-y-3">
                 <p className="text-sm text-muted-foreground">Inga lediga tider denna dag.</p>
                 {nextAvailable.length > 0 ? (
-                  <div className="rounded-xl border border-border bg-card p-3">
+                  <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-3">
                     <p className="text-sm font-medium">Nästa lediga dagar</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {nextAvailable.map((item) => (
@@ -390,7 +390,7 @@ export default function PublicBooking() {
           <div className="max-w-md">
             <h2 className="mb-2 font-heading text-2xl font-semibold tracking-tight sm:text-3xl">Nästan klart</h2>
             <p className="mb-5 text-sm leading-6 text-black/55">Fyll i dina uppgifter för att skicka bokningen.</p>
-            <div className="mb-4 rounded-2xl border border-black/10 bg-white p-4 text-sm shadow-sm">
+            <div className="mb-4 rounded-2xl border border-border bg-card p-4 text-sm shadow-sm">
               <p className="font-medium">{treatment.name}</p>
               <p className="text-muted-foreground">{fmtFull(slot)}</p>
               <p className="text-muted-foreground">Behandlare: {staff.name}</p>
@@ -406,7 +406,7 @@ export default function PublicBooking() {
               </div>
             )}
             {(treatment?.consent_mode || (treatment?.requires_consent ? "simple" : "none")) === "simple" && (
-              <div className="mb-4 rounded-xl border border-black/10 p-4">
+              <div className="mb-4 rounded-xl border border-border p-4">
                 <label className="flex items-start gap-3 text-sm leading-6">
                   <Checkbox checked={simpleConsentAccepted} onCheckedChange={(v) => setSimpleConsentAccepted(v === true)} />
                   <span>{treatment.simple_consent_text || "Jag har tagit del av informationen och godkänner att kliniken kontaktar mig om bokningen."}</span>
@@ -441,12 +441,12 @@ export default function PublicBooking() {
             {treatment.requires_payment && treatment.price > 0 && (
               <fieldset className="mt-5 space-y-2">
                 <legend className="mb-2 text-sm font-semibold">Hur vill du betala?</legend>
-                <label className={cn("flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors", paymentChoice === "online" ? "border-[#65735d] bg-[#eef1e9]" : "border-black/10 bg-white")}>
-                  <input type="radio" name="paymentChoice" value="online" checked={paymentChoice === "online"} onChange={() => setPaymentChoice("online")} className="mt-1 accent-[#65735d]" />
+                <label className={cn("flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors", paymentChoice === "online" ? "border-[#718a78] bg-[#eef2ed]" : "border-border bg-card")}>
+                  <input type="radio" name="paymentChoice" value="online" checked={paymentChoice === "online"} onChange={() => setPaymentChoice("online")} className="mt-1 accent-[#718a78]" />
                   <span><span className="block text-sm font-medium">Betala online</span><span className="block text-xs text-black/55">Betalningen verifieras innan bokningen bekräftas.</span></span>
                 </label>
-                <label className={cn("flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors", paymentChoice === "onsite" ? "border-[#65735d] bg-[#eef1e9]" : "border-black/10 bg-white")}>
-                  <input type="radio" name="paymentChoice" value="onsite" checked={paymentChoice === "onsite"} onChange={() => setPaymentChoice("onsite")} className="mt-1 accent-[#65735d]" />
+                <label className={cn("flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors", paymentChoice === "onsite" ? "border-[#718a78] bg-[#eef2ed]" : "border-border bg-card")}>
+                  <input type="radio" name="paymentChoice" value="onsite" checked={paymentChoice === "onsite"} onChange={() => setPaymentChoice("onsite")} className="mt-1 accent-[#718a78]" />
                   <span><span className="block text-sm font-medium">Betala på kliniken</span><span className="block text-xs text-black/55">Bokningen skickas till kliniken för godkännande och är inte bekräftad förrän du fått besked.</span></span>
                 </label>
               </fieldset>
@@ -463,7 +463,7 @@ export default function PublicBooking() {
           <div className="max-w-md">
             <h2 className="mb-1 text-lg font-semibold">Betalning</h2>
             <p className="mb-4 text-sm text-muted-foreground">Slutför bokningen genom att betala nu.</p>
-            <div className="mb-4 rounded-2xl border border-black/10 bg-white p-4 text-sm shadow-sm">
+            <div className="mb-4 rounded-2xl border border-border bg-card p-4 text-sm shadow-sm">
               <p className="font-medium">{treatment.name}</p>
               <p className="text-muted-foreground">{fmtFull(pendingBooking.start_time)}</p>
               <p className="text-muted-foreground">Behandlare: {pendingBooking.staff_name}</p>

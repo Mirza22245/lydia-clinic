@@ -103,7 +103,8 @@ function ProductsContent() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Produkter & Lager</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Ekonomi</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Produkter & Lager</h1>
           <p className="text-sm text-muted-foreground">Hantera produkter, lagersaldo och lagervarningar.</p>
         </div>
         <Button size="sm" onClick={openCreate}><Plus className="w-4 h-4 mr-1" />Ny produkt</Button>
@@ -121,7 +122,7 @@ function ProductsContent() {
       {loading ? (
         <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
           <Package className="mx-auto w-8 h-8 text-muted-foreground" />
           <p className="mt-2 font-medium">Inga produkter</p>
           <p className="mt-1 text-sm text-muted-foreground">Skapa din första produkt för att börja spåra lager.</p>
@@ -129,7 +130,7 @@ function ProductsContent() {
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((p) => (
-            <div key={p.id} className="rounded-xl border border-border bg-card p-4">
+            <div key={p.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="font-medium">{p.name}</p>
@@ -165,7 +166,7 @@ function ProductsContent() {
               <div className="space-y-1.5"><Label className="text-xs">Kategori</Label><Input value={form.category} onChange={set("category")} placeholder="t.ex. Toxin, Filler" /></div>
             </div>
             <div className="grid grid-cols-3 gap-3">
-              <div className="space-y-1.5"><Label className="text-xs">Enhet</Label><select value={form.unit} onChange={set("unit")} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">{Object.entries(unitLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+              <div className="space-y-1.5"><Label className="text-xs">Enhet</Label><select value={form.unit} onChange={set("unit")} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">{Object.entries(unitLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
               <div className="space-y-1.5"><Label className="text-xs">Lagersaldo</Label><Input type="number" value={form.stock_quantity} onChange={set("stock_quantity")} /></div>
               <div className="space-y-1.5"><Label className="text-xs">Min. lager</Label><Input type="number" value={form.min_stock} onChange={set("min_stock")} /></div>
             </div>

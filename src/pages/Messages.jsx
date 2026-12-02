@@ -80,7 +80,8 @@ function MessagesContent() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Meddelanden</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Tillväxt</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Meddelanden</h1>
           <p className="text-sm text-muted-foreground">Kommunikation med kunder. {unreadCount > 0 && `${unreadCount} olästa.`}</p>
         </div>
         <Button size="sm" onClick={() => { setForm({ customer_id: "", subject: "", body: "" }); setOpen(true); }}><Send className="w-4 h-4 mr-1" />Nytt meddelande</Button>
@@ -91,7 +92,7 @@ function MessagesContent() {
       )}
 
       {items.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
           <MessageSquare className="mx-auto w-8 h-8 text-muted-foreground" />
           <p className="mt-2 font-medium">Inga meddelanden</p>
           <p className="mt-1 text-sm text-muted-foreground">Skicka ett meddelande till en kund eller ta emot frågor.</p>
@@ -102,7 +103,7 @@ function MessagesContent() {
             <div
               key={m.id}
               className={cn(
-                "flex gap-3 rounded-xl border border-border bg-card p-4",
+                "flex gap-3 rounded-2xl border border-border/70 bg-card shadow-soft p-4",
                 m.direction === "inbound" && !m.is_read && "border-primary/30 bg-primary/5"
               )}
             >
@@ -137,7 +138,7 @@ function MessagesContent() {
           <form onSubmit={send} className="space-y-3">
             <div className="space-y-1.5">
               <Label>Kund</Label>
-              <select value={form.customer_id} onChange={(e) => setForm((s) => ({ ...s, customer_id: e.target.value }))} required className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">
+              <select value={form.customer_id} onChange={(e) => setForm((s) => ({ ...s, customer_id: e.target.value }))} required className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">
                 <option value="">Välj kund...</option>
                 {customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>

@@ -59,7 +59,7 @@ function JournalCard({ j }) {
   const hasDetails = details.length > 0 || j.notes;
 
   return (
-    <div className="rounded-xl border border-border bg-card p-4">
+    <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-medium">{j.treatment_name || "Journalanteckning"}</p>
         {j.is_signed ? (
@@ -92,7 +92,7 @@ function JournalCard({ j }) {
 
 function EmptyState({ icon: Icon, text }) {
   return (
-    <div className="rounded-xl border border-border bg-card py-12 text-center text-sm text-muted-foreground">
+    <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-12 text-center text-sm text-muted-foreground">
       <Icon className="mx-auto mb-2 w-6 h-6 opacity-50" />
       {text}
     </div>
@@ -258,7 +258,7 @@ export default function Portal() {
 
       <main className="mx-auto max-w-4xl space-y-6 px-4 py-6">
         {/* Kontaktuppgifter */}
-        <div className="rounded-xl border border-border bg-card p-5">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
           <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
             {customer.email && <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5" />{customer.email}</span>}
             {customer.phone && <span className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5" />{customer.phone}</span>}
@@ -289,7 +289,7 @@ export default function Portal() {
               ) : (
                 <div className="space-y-3">
                   {upcoming.map((b) => (
-                    <div key={b.id} className="flex gap-3 rounded-xl border border-border bg-card p-4">
+                    <div key={b.id} className="flex gap-3 rounded-2xl border border-border/70 bg-card shadow-soft p-4">
                       <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700"><CalendarDays className="w-4 h-4" /></div>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -335,7 +335,7 @@ export default function Portal() {
               ) : (
                 <div className="space-y-3">
                   {past.map((b) => (
-                    <div key={b.id} className="flex gap-3 rounded-xl border border-border bg-card p-4 opacity-90">
+                    <div key={b.id} className="flex gap-3 rounded-2xl border border-border/70 bg-card shadow-soft p-4 opacity-90">
                       <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary text-muted-foreground"><Stethoscope className="w-4 h-4" /></div>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -395,7 +395,7 @@ export default function Portal() {
                   h.skin_condition && "Hudbesvär", h.smoking && "Rökning",
                 ].filter(Boolean);
                 return (
-                  <div key={h.id} className="rounded-xl border border-border bg-card p-4">
+                  <div key={h.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
                     <div className="flex items-center justify-between gap-2">
                       <p className="font-medium">Hälsodeklaration</p>
                       <span className="text-xs text-muted-foreground">{fmtDateTime(h.submitted_at)}</span>
@@ -426,7 +426,7 @@ export default function Portal() {
               formSubmissions.map((f) => {
                 const answers = parseAnswers(f.answers);
                 return (
-                  <div key={f.id} className="rounded-xl border border-border bg-card p-4">
+                  <div key={f.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
                     <div className="flex items-center justify-between gap-2">
                       <p className="font-medium">{f.template_name || "Formulär"}</p>
                       <span className="text-xs text-muted-foreground">{fmtDateTime(f.submitted_at)}</span>
@@ -455,7 +455,7 @@ export default function Portal() {
             ) : (
               <div className="space-y-3">
                 {payments.map((p) => (
-                  <div key={p.id} className="rounded-xl border border-border bg-card p-4">
+                  <div key={p.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <Receipt className="w-4 h-4 text-muted-foreground" />
@@ -500,7 +500,7 @@ export default function Portal() {
                     ) : (
                       <div className="space-y-3">
                         {pending.map((c) => (
-                          <div key={c.id} className="rounded-xl border border-border bg-card p-4">
+                          <div key={c.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
                             <div className="flex items-center justify-between gap-2">
                               <p className="font-medium">{consentTypes[c.type] || c.type}</p>
                               <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-700">Ej signerat</span>
@@ -521,7 +521,7 @@ export default function Portal() {
                     ) : (
                       <div className="space-y-3">
                         {granted.map((c) => (
-                          <div key={c.id} className="rounded-xl border border-border bg-card p-4">
+                          <div key={c.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
                             <div className="flex items-center justify-between gap-2">
                               <p className="font-medium">{consentTypes[c.type] || c.type}</p>
                               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700"><Lock className="w-3 h-3" />Signerat</span>

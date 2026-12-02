@@ -56,7 +56,7 @@ function PublicSiteToggle() {
   };
 
   return (
-    <section className="max-w-2xl space-y-4 rounded-xl border border-border bg-card p-6">
+    <section className="max-w-2xl space-y-4 rounded-2xl border border-border/70 bg-card shadow-soft p-6">
       <div className="flex items-center gap-2 border-b border-border pb-3">
         <Globe className="h-4 w-4 text-muted-foreground" />
         <h2 className="font-medium">Startsida och onlinebokning</h2>
@@ -152,7 +152,7 @@ export default function Settings() {
 
   if (!clinic) {
     return (
-      <div className="rounded-xl border border-border bg-card py-16 text-center">
+      <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
         <Building2 className="mx-auto w-8 h-8 text-muted-foreground" />
         <p className="mt-2 font-medium">Ingen klinik kopplad</p>
         <p className="mt-1 text-sm text-muted-foreground">Ditt konto är inte kopplat till en klinik än.</p>
@@ -170,11 +170,12 @@ export default function Settings() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight font-heading">Inställningar</h1>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">System</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Inställningar</h1>
         <p className="text-sm text-muted-foreground">Klinikens uppgifter visas på kvitton och dokument.</p>
       </div>
 
-      <section className="max-w-2xl space-y-4 rounded-xl border border-border bg-card p-6">
+      <section className="max-w-2xl space-y-4 rounded-2xl border border-border/70 bg-card shadow-soft p-6">
         <div className="flex items-center gap-2 border-b border-border pb-3"><ImagePlus className="h-4 w-4 text-muted-foreground" /><h2 className="font-medium">Bilder på hemsidan och bokningen</h2></div>
         <p className="text-sm text-muted-foreground">Ladda upp klinikens egna bilder. De visas i bildgalleriet på startsidan och på bokningssidan. JPG, PNG eller WebP, max 8 MB per bild.</p>
         <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-muted/30 px-4 py-6 text-sm font-medium hover:bg-muted/60">
@@ -206,7 +207,7 @@ export default function Settings() {
       </section>
 
       <form onSubmit={save} className="max-w-2xl space-y-6">
-        <div className="rounded-xl border border-border bg-card p-6 space-y-4">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-6 space-y-4">
           <div className="flex items-center gap-2 border-b border-border pb-3">
             <Building2 className="w-4 h-4 text-muted-foreground" />
             <h2 className="font-medium">Klinikuppgifter</h2>
@@ -218,7 +219,7 @@ export default function Settings() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-border bg-card p-6 space-y-4">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-6 space-y-4">
           <div className="border-b border-border pb-3">
             <h2 className="font-medium">Vårdgivare & tillsyn</h2>
             <p className="mt-1 text-xs text-muted-foreground">Registrera klinikens egna uppgifter för IVO, patientförsäkring och Strålsäkerhetsmyndigheten.</p>
@@ -232,7 +233,7 @@ export default function Settings() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-border bg-card p-6 space-y-4">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-6 space-y-4">
           <div className="flex items-center gap-2 border-b border-border pb-3">
             <h2 className="font-medium">Kontaktuppgifter</h2>
           </div>

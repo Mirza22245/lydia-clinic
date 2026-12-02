@@ -73,7 +73,8 @@ export default function AuditLog() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight font-heading">Audit-logg</h1>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Organisation</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Audit-logg</h1>
         <p className="text-sm text-muted-foreground">Oföränderlig historik över vem som gjort vad, för patientsäkerhetens skull.</p>
       </div>
 
@@ -101,13 +102,13 @@ export default function AuditLog() {
       {loading ? (
         <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
           <ShieldCheck className="mx-auto w-8 h-8 text-muted-foreground" />
           <p className="mt-2 font-medium">Inga audit-händelser</p>
           <p className="mt-1 text-sm text-muted-foreground">Händelser registreras automatiskt vid journal- och samtyckeshantering.</p>
         </div>
       ) : (
-        <div className="rounded-xl border border-border bg-card divide-y divide-border">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft divide-y divide-border">
           {items.map((a) => (
             <div key={a.id} className="flex items-start gap-3 px-4 py-3">
               <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-muted-foreground">

@@ -126,7 +126,7 @@ export default function BeforeAfterPanel({ customerId, customerName, bookingId, 
         <DialogContent className="sm:max-w-md">
           <DialogHeader><DialogTitle>Ny bild</DialogTitle></DialogHeader>
           <form onSubmit={save} className="space-y-3">
-            <div className="space-y-1"><Label className="text-xs">Typ</Label><select value={form.media_type} onChange={(e) => setForm((s) => ({ ...s, media_type: e.target.value }))} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm"><option value="before">Före</option><option value="after">Efter</option><option value="during">Under</option></select></div>
+            <div className="space-y-1"><Label className="text-xs">Typ</Label><select value={form.media_type} onChange={(e) => setForm((s) => ({ ...s, media_type: e.target.value }))} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring"><option value="before">Före</option><option value="after">Efter</option><option value="during">Under</option></select></div>
             <div className="space-y-1"><Label className="text-xs">Behandlingsområde</Label><Input value={form.treatment_area} onChange={(e) => setForm((s) => ({ ...s, treatment_area: e.target.value }))} placeholder="t.ex. Panna" /></div>
             <div className="space-y-1"><Label className="text-xs">Fotograf/behandlare</Label><Input value={form.taken_by} onChange={(e) => setForm((s) => ({ ...s, taken_by: e.target.value }))} /></div>
             <div className="space-y-1"><Label className="text-xs">Bild</Label>

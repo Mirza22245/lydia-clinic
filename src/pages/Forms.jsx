@@ -240,7 +240,8 @@ export default function Forms() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Formulär</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Klinik</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Formulär</h1>
           <p className="text-sm text-muted-foreground">Skapa hälsodeklarationer och samtyckesformulär som fylls i inför behandling.</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -271,7 +272,7 @@ export default function Forms() {
         <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
       ) : tab === "templates" ? (
         templates.length === 0 ? (
-          <div className="rounded-xl border border-border bg-card py-16 text-center">
+          <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
             <p className="font-medium">Inga formulärmallar</p>
             <p className="mt-1 text-sm text-muted-foreground">Skapa din första mall för hälsodeklaration eller samtycke.</p>
           </div>
@@ -280,7 +281,7 @@ export default function Forms() {
             {templates.map((t) => {
               const qs = parseQuestions(t.questions);
               return (
-                <div key={t.id} className="rounded-xl border border-border bg-card p-4">
+                <div key={t.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
@@ -302,14 +303,14 @@ export default function Forms() {
           </div>
         )
       ) : submissions.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
           <p className="font-medium">Inga inlämningar</p>
           <p className="mt-1 text-sm text-muted-foreground">Fyll i ett formulär från mallarna för att se det här.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {submissions.map((s) => (
-            <div key={s.id} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4">
+            <div key={s.id} className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card shadow-soft p-4">
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{s.template_name} · {s.customer_name}</p>
                 <p className="truncate text-sm text-muted-foreground">{fmtDateTime(s.submitted_at)}{s.submitted_by ? ` · ${s.submitted_by}` : ""}</p>
@@ -336,7 +337,7 @@ export default function Forms() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="type">Typ</Label>
-              <select id="type" value={tplForm.type} onChange={setTpl("type")} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm">
+              <select id="type" value={tplForm.type} onChange={setTpl("type")} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">
                 <option value="health_declaration">Hälsodeklaration</option>
                 <option value="consent">Samtycke</option>
                 <option value="custom">Annat</option>
@@ -357,7 +358,7 @@ export default function Forms() {
                       placeholder={`Fråga ${i + 1}`}
                       className="flex-1"
                     />
-                    <select value={q.type} onChange={(e) => setQ(i, "type", e.target.value)} className="h-9 rounded-md border border-input bg-transparent px-2 py-1 text-sm">
+                    <select value={q.type} onChange={(e) => setQ(i, "type", e.target.value)} className="h-11 rounded-xl border border-border/70 bg-card px-3 text-sm shadow-none focus:outline-none focus:ring-1 focus:ring-ring">
                       {qTypes.map((qt) => <option key={qt.key} value={qt.key}>{qt.label}</option>)}
                     </select>
                     <Button type="button" size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => removeQ(i)}><X className="w-4 h-4" /></Button>
@@ -385,14 +386,14 @@ export default function Forms() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="customer_id">Kund</Label>
-                <select id="customer_id" value={fillForm.customer_id} onChange={setFill("customer_id")} required className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm">
+                <select id="customer_id" value={fillForm.customer_id} onChange={setFill("customer_id")} required className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">
                   <option value="">Välj kund…</option>
                   {customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="booking_id">Bokning (valfritt)</Label>
-                <select id="booking_id" value={fillForm.booking_id} onChange={setFill("booking_id")} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm">
+                <select id="booking_id" value={fillForm.booking_id} onChange={setFill("booking_id")} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none transition-colors focus:outline-none focus:ring-1 focus:ring-ring">
                   <option value="">Ingen bokning</option>
                   {bookings.filter((b) => !fillForm.customer_id || b.customer_id === fillForm.customer_id).map((b) => (
                     <option key={b.id} value={b.id}>{b.treatment_name} · {fmtDateTime(b.start_time)}</option>

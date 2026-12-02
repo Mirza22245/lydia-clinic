@@ -64,7 +64,8 @@ export default function Compliance() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight font-heading">Säkerhet & Compliance</h1>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Organisation</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Säkerhet & Compliance</h1>
         <p className="text-sm text-muted-foreground">Utrustning, kompetens och återkommande säkerhetskontroller för kliniken.</p>
       </div>
 
@@ -78,7 +79,7 @@ export default function Compliance() {
       {tab === "checks" && <Table title="Kontroller" headers={["Utrustning", "Kontroll", "Datum", "Nästa", "Resultat"]} rows={checks.map(x => [x.equipment_name, x.check_type, x.check_date, x.next_check_date, x.result])} />}
 
       {form && (
-        <div className="rounded-xl border border-border bg-card p-5">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
           <h2 className="font-semibold">{form.type === "equipment" ? "Ny utrustning" : form.type === "qualification" ? "Ny kompetens" : "Ny säkerhetskontroll"}</h2>
           <form onSubmit={save} className="mt-4 grid gap-3 sm:grid-cols-2">
             {form.type === "equipment" && <>
@@ -92,20 +93,20 @@ export default function Compliance() {
               <Field label="Ansvarig" value={form.responsible_person} onChange={v => setForm({...form,responsible_person:v})} />
             </>}
             {form.type === "qualification" && <>
-              <div><Label>Personal</Label><select value={form.staff_id} onChange={e => { const s=staff.find(x=>x.id===e.target.value); setForm({...form,staff_id:e.target.value,staff_name:s?.name||""}); }} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"><option value="">Välj</option>{staff.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
+              <div><Label>Personal</Label><select value={form.staff_id} onChange={e => { const s=staff.find(x=>x.id===e.target.value); setForm({...form,staff_id:e.target.value,staff_name:s?.name||""}); }} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none focus:outline-none focus:ring-1 focus:ring-ring"><option value="">Välj</option>{staff.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
               <Field label="Kompetens / utbildning" value={form.qualification_type} onChange={v => setForm({...form,qualification_type:v})} required />
               <Field label="Utfärdare" value={form.issuer} onChange={v => setForm({...form,issuer:v})} />
               <Field label="Utfärdad" type="date" value={form.issue_date} onChange={v => setForm({...form,issue_date:v})} />
               <Field label="Giltig till" type="date" value={form.expiry_date} onChange={v => setForm({...form,expiry_date:v})} />
-              <div><Label>Status</Label><select value={form.status} onChange={e=>setForm({...form,status:e.target.value})} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"><option value="active">Aktiv</option><option value="pending">Pågående</option><option value="expired">Utgången</option></select></div>
+              <div><Label>Status</Label><select value={form.status} onChange={e=>setForm({...form,status:e.target.value})} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none focus:outline-none focus:ring-1 focus:ring-ring"><option value="active">Aktiv</option><option value="pending">Pågående</option><option value="expired">Utgången</option></select></div>
             </>}
             {form.type === "check" && <>
-              <div><Label>Utrustning</Label><select value={form.equipment_id} onChange={e=>{const x=equipment.find(q=>q.id===e.target.value);setForm({...form,equipment_id:e.target.value,equipment_name:x?.name||""})}} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"><option value="">Välj</option>{equipment.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></div>
+              <div><Label>Utrustning</Label><select value={form.equipment_id} onChange={e=>{const x=equipment.find(q=>q.id===e.target.value);setForm({...form,equipment_id:e.target.value,equipment_name:x?.name||""})}} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none focus:outline-none focus:ring-1 focus:ring-ring"><option value="">Välj</option>{equipment.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></div>
               <Field label="Kontrolltyp" value={form.check_type} onChange={v=>setForm({...form,check_type:v})} required />
               <Field label="Kontrolldatum" type="date" value={form.check_date} onChange={v=>setForm({...form,check_date:v})} />
               <Field label="Nästa kontroll" type="date" value={form.next_check_date} onChange={v=>setForm({...form,next_check_date:v})} />
               <Field label="Ansvarig" value={form.responsible_person} onChange={v=>setForm({...form,responsible_person:v})} />
-              <div><Label>Resultat</Label><select value={form.result} onChange={e=>setForm({...form,result:e.target.value})} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"><option value="ok">OK</option><option value="action_required">Åtgärd krävs</option><option value="failed">Underkänd</option></select></div>
+              <div><Label>Resultat</Label><select value={form.result} onChange={e=>setForm({...form,result:e.target.value})} className="h-11 w-full rounded-xl border border-border/70 bg-card px-3.5 text-sm shadow-none focus:outline-none focus:ring-1 focus:ring-ring"><option value="ok">OK</option><option value="action_required">Åtgärd krävs</option><option value="failed">Underkänd</option></select></div>
             </>}
             <div className="sm:col-span-2 flex justify-end gap-2"><Button type="button" variant="ghost" onClick={()=>setForm(null)}>Avbryt</Button><Button type="submit" disabled={saving}>{saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Spara</Button></div>
           </form>
@@ -123,6 +124,6 @@ function Field({label,value,onChange,type="text",required=false}) {
   return <div><Label>{label}</Label><Input type={type} value={value||""} onChange={e=>onChange(e.target.value)} required={required}/></div>;
 }
 function Table({title,headers,rows}) {
-  return <div className="overflow-x-auto rounded-xl border border-border bg-card"><table className="w-full text-sm"><thead className="bg-secondary/40"><tr>{headers.map(h=><th key={h} className="px-4 py-3 text-left font-medium">{h}</th>)}</tr></thead><tbody className="divide-y divide-border">{rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j} className="px-4 py-3">{v||"—"}</td>)}</tr>)}</tbody></table></div>;
+  return <div className="overflow-x-auto rounded-2xl border border-border/70 bg-card shadow-soft"><table className="w-full text-sm"><thead className="bg-secondary/40"><tr>{headers.map(h=><th key={h} className="px-4 py-3 text-left font-medium">{h}</th>)}</tr></thead><tbody className="divide-y divide-border">{rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j} className="px-4 py-3">{v||"—"}</td>)}</tr>)}</tbody></table></div>;
 }
 function Empty() { return <div className="rounded-xl border border-dashed p-10 text-center text-sm text-muted-foreground"><ShieldCheck className="mx-auto mb-2 h-6 w-6" />Inga poster ännu.</div>; }

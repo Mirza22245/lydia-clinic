@@ -1,11 +1,11 @@
 import React, { useEffect, useState, useCallback } from "react";
+import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Plus, Search, Loader2, Users } from "lucide-react";
+import { Plus, Search, Loader2, Users, Eye, Pencil, Trash2 } from "lucide-react";
 import { getClinicId } from "@/lib/currentUser";
 import { logAudit } from "@/lib/audit";
-import CustomerCard from "@/components/customers/CustomerCard";
 import CustomerFormDialog from "@/components/customers/CustomerFormDialog";
 
 const empty = { name: "", email: "", phone: "", address: "", birth_date: "", personnummer: "", status: "active", tags: "", notes: "" };
@@ -91,6 +91,12 @@ export default function Customers() {
         </Button>
       </header>
 
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="rounded-[18px] border border-[#e9e4dc] bg-white p-4 shadow-[0_3px_14px_rgba(39,43,42,0.035)]"><p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#929087]">Profiler i listan</p><p className="mt-2 font-heading text-2xl font-semibold text-[#272b2a]">{loading ? "–" : items.length}</p></div>
+        <div className="rounded-[18px] border border-[#e9e4dc] bg-white p-4 shadow-[0_3px_14px_rgba(39,43,42,0.035)]"><p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#929087]">Aktiva profiler</p><p className="mt-2 font-heading text-2xl font-semibold text-[#272b2a]">{loading ? "–" : items.filter((c) => (c.status || "active") === "active").length}</p></div>
+        <div className="rounded-[18px] border border-[#e9e4dc] bg-white p-4 shadow-[0_3px_14px_rgba(39,43,42,0.035)]"><p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#929087]">Leads</p><p className="mt-2 font-heading text-2xl font-semibold text-[#272b2a]">{loading ? "–" : items.filter((c) => c.status === "lead").length}</p></div>
+      </div>
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-md">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -132,11 +138,11 @@ export default function Customers() {
           )}
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((c) => (
-            <CustomerCard key={c.id} customer={c} onEdit={openEdit} onDelete={remove} />
-          ))}
-        </div>
+        <section className="overflow-hidden rounded-[18px] border border-[#e9e4dc] bg-white shadow-[0_3px_14px_rgba(39,43,42,0.035)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#efebe5] px-5 py-5"><div><h2 className="font-heading text-xl font-semibold text-[#272b2a]">Kundregister</h2><p className="mt-1 text-xs text-[#929087]">{items.length} profiler visas · öppna en patientprofil för full historik</p></div><span className="rounded-full bg-[#f3eee6] px-3 py-1.5 text-[10px] font-semibold text-[#8e7656]">LYDIA STUDIO</span></div>
+          <div className="overflow-x-auto"><table className="w-full min-w-[720px] text-left"><thead className="bg-[#fcfbf9]"><tr className="border-b border-[#efebe5] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#929087]"><th className="px-5 py-3">Kund</th><th className="px-4 py-3">Kontakt</th><th className="px-4 py-3">Registrerad</th><th className="px-4 py-3">Status</th><th className="px-5 py-3 text-right">Åtgärd</th></tr></thead><tbody className="divide-y divide-[#f0ede7]">{items.map((c) => { const status = c.status || "active"; const statusText = status === "active" ? "Aktiv" : status === "inactive" ? "Inaktiv" : status === "lead" ? "Lead" : status; const statusClass = status === "active" ? "bg-[#edf2ed] text-[#58715e]" : status === "lead" ? "bg-[#f5eee2] text-[#94764b]" : "bg-[#f1f0ed] text-[#77736c]"; const initials = String(c.name || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join(""); return <tr key={c.id} className="group transition-colors hover:bg-[#fcfbf9]"><td className="px-5 py-3.5"><div className="flex items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f3eee6] font-heading text-xs font-semibold text-[#8e7656]">{initials}</span><div className="min-w-0"><p className="truncate text-sm font-semibold text-[#343733]">{c.name}</p><p className="text-[11px] text-[#99958d]">Kundprofil</p></div></div></td><td className="px-4 py-3.5"><p className="max-w-[230px] truncate text-xs text-[#62615b]">{c.email || "Ingen e-post"}</p><p className="mt-1 text-[11px] text-[#99958d]">{c.phone || "Inget telefonnummer"}</p></td><td className="px-4 py-3.5 text-xs text-[#77736b]">{c.created_date ? new Date(c.created_date).toLocaleDateString("sv-SE") : "—"}</td><td className="px-4 py-3.5"><span className={`inline-flex rounded-full px-3 py-1.5 text-[10px] font-semibold ${statusClass}`}>{statusText}</span></td><td className="px-5 py-3.5"><div className="flex items-center justify-end gap-1"><Button asChild size="icon" variant="ghost" className="h-8 w-8 rounded-full text-[#77736b] hover:bg-[#f3eee6] hover:text-[#272b2a]" title="Öppna kundprofil"><Link to={`/app/customers/${c.id}`}><Eye className="h-4 w-4" /></Link></Button><Button size="icon" variant="ghost" className="h-8 w-8 rounded-full text-[#77736b] hover:bg-[#f3eee6] hover:text-[#272b2a]" onClick={() => openEdit(c)} title="Redigera kund"><Pencil className="h-4 w-4" /></Button><Button size="icon" variant="ghost" className="h-8 w-8 rounded-full text-[#a46b64] hover:bg-[#f7ecea]" onClick={() => remove(c)} title="Ta bort kund"><Trash2 className="h-4 w-4" /></Button></div></td></tr>; })}</tbody></table></div>
+          <div className="border-t border-[#efebe5] bg-[#fcfbf9] px-5 py-3"><span className="text-[10px] text-[#99958d]">Patientdata visas endast för behörig personal.</span></div>
+        </section>
       )}
 
       <CustomerFormDialog

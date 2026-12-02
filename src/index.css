@@ -5,7 +5,7 @@
 
 @layer base {
   :root {
-    --background: 33 33% 95%;
+    --background: 40 24% 97%;
     --foreground: 30 6% 12%;
     --card: 0 0% 100%;
     --card-foreground: 30 6% 12%;
@@ -13,17 +13,17 @@
     --popover-foreground: 30 6% 12%;
     --primary: 30 6% 12%;
     --primary-foreground: 33 33% 95%;
-    --secondary: 120 15% 87%;
+    --secondary: 120 14% 90%;
     --secondary-foreground: 30 6% 12%;
     --muted: 33 20% 92%;
     --muted-foreground: 30 5% 40%;
-    --accent: 120 15% 87%;
+    --accent: 38 32% 90%;
     --accent-foreground: 30 6% 12%;
     --destructive: 0 72% 45%;
     --destructive-foreground: 33 33% 95%;
-    --border: 33 14% 86%;
-    --input: 33 14% 86%;
-    --ring: 120 12% 40%;
+    --border: 36 20% 88%;
+    --input: 36 20% 88%;
+    --ring: 35 34% 62%;
     --chart-1: 120 15% 45%;
     --chart-2: 33 33% 55%;
     --chart-3: 30 6% 30%;
@@ -34,13 +34,13 @@
     --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
     --font-display: "Playfair Display", Georgia, serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    --sidebar-background: 0 0% 100%;
+    --sidebar-background: 42 30% 98%;
     --sidebar-foreground: 30 6% 12%;
     --sidebar-primary: 30 6% 12%;
     --sidebar-primary-foreground: 33 33% 95%;
-    --sidebar-accent: 120 15% 87%;
+    --sidebar-accent: 38 32% 90%;
     --sidebar-accent-foreground: 30 6% 12%;
-    --sidebar-border: 33 14% 86%;
+    --sidebar-border: 36 20% 88%;
     --sidebar-ring: 30 6% 12%;
   }
 
@@ -98,5 +98,82 @@
   h1, h2, h3 {
     @apply font-heading;
     letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input, select, textarea {
+    max-width: 100%;
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--background)); }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border: 2px solid hsl(var(--background));
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  main input:not([type="checkbox"]):not([type="radio"]),
+  main select,
+  main textarea {
+    border-color: hsl(var(--border));
+    border-radius: 0.8rem;
+    background-color: hsl(var(--card));
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  main input:not([type="checkbox"]):not([type="radio"]):focus,
+  main select:focus,
+  main textarea:focus {
+    border-color: hsl(var(--ring));
+    box-shadow: 0 0 0 3px hsl(var(--ring) / 0.13);
+    outline: none;
+  }
+
+  main table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+  }
+
+  main th {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  main td, main th { padding-top: 0.8rem; padding-bottom: 0.8rem; }
+
+  main [role="dialog"] {
+    border-color: hsl(var(--border));
+    box-shadow: 0 24px 80px -32px rgb(38 35 29 / 0.32);
+  }
+
+  @media (max-width: 640px) {
+    main { min-width: 0; }
+    main h1 { font-size: clamp(1.7rem, 7vw, 2.15rem); line-height: 1.15; }
+    main button, main a[role="button"] { min-height: 2.5rem; }
+    main [role="dialog"] { max-height: 92dvh; border-radius: 1.15rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
