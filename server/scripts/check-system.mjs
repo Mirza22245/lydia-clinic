@@ -14,7 +14,7 @@ const pkg = JSON.parse(read('package.json'));
 // merely because they are retained for the Base44 builder workspace.
 const viteConfig = read('vite.config.js');
 const portableClient = read('src/lib/api.js');
-if (!viteConfig.includes("'@/api/base44Client'") && !viteConfig.includes('"@/api/base44Client"')) {
+if (!viteConfig.includes("find: /^@\\\\/api\\\\/base44Client$/") || !viteConfig.includes("replacement: path.join(src, 'lib/api.js')")) {
   fail('Portable frontend alias for the Base44 client is missing');
 }
 if (!portableClient.includes("const API =") || !portableClient.includes("credentials: 'include'")) {
