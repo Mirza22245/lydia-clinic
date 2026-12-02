@@ -5,7 +5,6 @@ import { Input } from "@/components/ui/input";
 import { Plus, Search, Loader2, Users, Eye, Pencil, Trash2 } from "lucide-react";
 import { getClinicId } from "@/lib/currentUser";
 import { logAudit } from "@/lib/audit";
-import CustomerCard from "@/components/customers/CustomerCard";
 import CustomerFormDialog from "@/components/customers/CustomerFormDialog";
 
 const empty = { name: "", email: "", phone: "", address: "", birth_date: "", personnummer: "", status: "active", tags: "", notes: "" };
