@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+echo ""
+echo "LYDIA: kör verifiering före commit..."
+echo "Kontroller: systemcheck, ESLint, TypeScript och produktionsbuild."
+echo ""
+
+npm run verify
+
+echo ""
+echo "LYDIA: alla kontroller godkända. Commit tillåten."
