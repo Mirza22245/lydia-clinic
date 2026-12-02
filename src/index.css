@@ -23,13 +23,13 @@
     --destructive-foreground: 33 33% 95%;
     --border: 33 14% 86%;
     --input: 33 14% 86%;
-    --ring: 30 6% 12%;
+    --ring: 120 12% 40%;
     --chart-1: 120 15% 45%;
     --chart-2: 33 33% 55%;
     --chart-3: 30 6% 30%;
     --chart-4: 120 15% 70%;
     --chart-5: 33 20% 65%;
-    --radius: 0.5rem;
+    --radius: 0.75rem;
     --font-heading: "Playfair Display", Georgia, serif;
     --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
     --font-display: "Playfair Display", Georgia, serif;
@@ -86,6 +86,17 @@
   }
 
   body {
-    @apply bg-background text-foreground font-body;
+    @apply bg-background text-foreground font-body antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--secondary));
+    color: hsl(var(--foreground));
+  }
+
+  h1, h2, h3 {
+    @apply font-heading;
+    letter-spacing: -0.02em;
   }
 }
