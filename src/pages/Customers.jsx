@@ -83,28 +83,29 @@ export default function Customers() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Kunder</h1>
-          <p className="text-sm text-muted-foreground">Hantera dina kundprofiler.</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Klinik</p>
+          <h1 className="mt-2 font-heading text-3xl font-semibold tracking-tight">Kunder</h1>
+          <p className="mt-1.5 text-sm text-muted-foreground">Hantera dina kundprofiler.</p>
         </div>
-        <Button size="sm" onClick={openCreate}><Plus className="w-4 h-4 mr-1" />Ny kund</Button>
+        <Button className="rounded-full px-5" onClick={openCreate}><Plus className="w-4 h-4 mr-1.5" />Ny kund</Button>
       </div>
 
       <div className="relative max-w-sm">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-        <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Sök kund…" className="pl-9" />
+        <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Sök kund…" className="h-11 rounded-xl pl-9" />
       </div>
 
       {loading ? (
         <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card py-16 text-center shadow-soft">
           <p className="font-medium">Inga kunder</p>
           <p className="mt-1 text-sm text-muted-foreground">Lägg till din första kund.</p>
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((c) => (
-            <div key={c.id} className="rounded-xl border border-border bg-card p-4">
+            <div key={c.id} className="rounded-2xl border border-border/70 bg-card p-5 shadow-soft transition-shadow duration-300 hover:shadow-lift">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="truncate font-medium">{c.name}</p>

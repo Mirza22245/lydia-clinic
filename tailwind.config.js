@@ -68,6 +68,10 @@ module.exports = {
   			display: ['var(--font-display)'],
   			mono: ['var(--font-mono)']
   		},
+  		boxShadow: {
+  			soft: '0 1px 2px rgba(23,23,20,0.04), 0 10px 30px -18px rgba(23,23,20,0.18)',
+  			lift: '0 2px 4px rgba(23,23,20,0.05), 0 28px 60px -28px rgba(23,23,20,0.26)'
+  		},
   		keyframes: {
   			'accordion-down': {
   				from: {
