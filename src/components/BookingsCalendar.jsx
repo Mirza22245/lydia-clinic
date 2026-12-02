@@ -20,10 +20,10 @@ const statusDot = {
   checked_in: "bg-cyan-500", draft: "bg-slate-400",
 };
 const statusPill = {
-  completed: "bg-emerald-100 text-emerald-700", confirmed: "bg-blue-100 text-blue-700",
-  pending: "bg-amber-100 text-amber-700", cancelled: "bg-rose-100 text-rose-700",
-  in_progress: "bg-violet-100 text-violet-700", no_show: "bg-rose-100 text-rose-700",
-  checked_in: "bg-cyan-100 text-cyan-700", draft: "bg-slate-100 text-slate-600",
+  completed: "bg-[#edf2ed] text-[#58715e]", confirmed: "bg-[#edf2ed] text-[#58715e]",
+  pending: "bg-[#f5eee2] text-[#94764b]", cancelled: "bg-[#f7ecea] text-[#a46b64]",
+  in_progress: "bg-[#f1edf5] text-[#78658d]", no_show: "bg-[#f7ecea] text-[#a46b64]",
+  checked_in: "bg-[#edf1f4] text-[#5b7182]", draft: "bg-[#f1f0ed] text-[#77736c]",
 };
 
 const fmtTime = (d) => (d ? new Date(d).toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" }) : "");
@@ -196,7 +196,7 @@ function WeekView({ anchor, byDay }) {
             <div className="border-r border-[#efebe5] px-3 pt-2 text-[10px] font-medium tabular-nums text-[#99958d]">{String(hour).padStart(2, "0")}:00</div>
             {days.map((d) => {
               const items = (byDay[d.toDateString()] || []).filter((b) => b.start_time && getHour(b.start_time) === hour);
-              return <div key={d.toISOString()} className={cn("min-w-0 border-r border-[#efebe5] p-1.5 last:border-r-0", isToday(d) && "bg-[#fdfbf8")}>{items.map((b) => <BookingChip key={b.id} b={b} compact />)}</div>;
+              return <div key={d.toISOString()} className={cn("min-w-0 border-r border-[#efebe5] p-1.5 last:border-r-0", isToday(d) && "bg-[#fdfbf8]")}>{items.map((b) => <BookingChip key={b.id} b={b} compact />)}</div>;
             })}
           </div>
         ))}
