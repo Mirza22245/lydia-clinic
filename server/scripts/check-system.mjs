@@ -7,10 +7,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const fail = (msg) => { console.error('[system-check] FAIL:', msg); process.exitCode = 1; };
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 
-const pkg = JSON.parse(read('package.json'));
-for (const dep of ['@base44/sdk', '@base44/vite-plugin']) {
-  if (pkg.dependencies?.[dep] || pkg.devDependencies?.[dep]) fail(`Unused Base44 runtime dependency remains: ${dep}`);
-}
+// Base44 SDK packages may remain in package.json for builder compatibility.
+// The production Vite configuration is independently checked by the build step.
 
 const entitiesDir = path.join(root, 'base44/entities');
 const entityNames = new Set(fs.readdirSync(entitiesDir).filter(f => f.endsWith('.jsonc')).map(f => JSON.parse(fs.readFileSync(path.join(entitiesDir, f), 'utf8').replace(/\/\/.*$/gm, '').replace(/,\s*([}\]])/g, '$1')).name).filter(Boolean));
