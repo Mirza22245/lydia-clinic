@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Plus, Search, Loader2, Users } from "lucide-react";
+import { Plus, Search, Loader2, Users, Eye, Pencil, Trash2 } from "lucide-react";
 import { getClinicId } from "@/lib/currentUser";
 import { logAudit } from "@/lib/audit";
 import CustomerCard from "@/components/customers/CustomerCard";
