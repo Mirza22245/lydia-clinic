@@ -116,11 +116,11 @@ export default function BookingDetail() {
       <Button variant="ghost" size="sm" asChild><Link to="/app/bookings"><ArrowLeft className="w-4 h-4 mr-1" />Alla bokningar</Link></Button>
 
       {/* Bokningskort */}
-      <div className="rounded-xl border border-border bg-card p-5">
+      <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-semibold tracking-tight font-heading">{booking.treatment_name || "Bokning"}</h1>
+              <h1 className="text-3xl font-semibold tracking-tight font-heading">{booking.treatment_name || "Bokning"}</h1>
               <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", statusColors[booking.status] || "bg-slate-100 text-slate-600")}>
                 {statusLabels[booking.status] || booking.status}
               </span>
@@ -184,7 +184,7 @@ export default function BookingDetail() {
 
       {/* Krav inför behandling */}
       {hasReqs && (
-        <div className="rounded-xl border border-border bg-card p-5">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
           <div className="flex items-center gap-2">
             <ClipboardCheck className="w-5 h-5 text-muted-foreground" />
             <h2 className="text-lg font-semibold font-heading">Krav inför behandling</h2>
@@ -217,7 +217,7 @@ export default function BookingDetail() {
       <div>
         <h2 className="mb-3 text-lg font-semibold font-heading">Kundens journalhistorik</h2>
         {journals.length === 0 ? (
-          <div className="rounded-xl border border-border bg-card py-12 text-center text-sm text-muted-foreground">
+          <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-12 text-center text-sm text-muted-foreground">
             Inga journalanteckningar för denna kund ännu.
           </div>
         ) : (
@@ -250,14 +250,14 @@ export default function BookingDetail() {
 
       {/* Strukturerad behandlingsjournal */}
       {booking.customer_id && (
-        <div className="rounded-xl border border-border bg-card p-5">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
           <ClinicalRecordPanel customerId={booking.customer_id} customerName={booking.customer_name} bookingId={booking.id} treatmentId={booking.treatment_id} treatmentName={booking.treatment_name} />
         </div>
       )}
 
       {/* Före/efter-bilder */}
       {booking.customer_id && (
-        <div className="rounded-xl border border-border bg-card p-5">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
           <BeforeAfterPanel customerId={booking.customer_id} customerName={booking.customer_name} bookingId={booking.id} treatmentId={booking.treatment_id} treatmentName={booking.treatment_name} />
         </div>
       )}

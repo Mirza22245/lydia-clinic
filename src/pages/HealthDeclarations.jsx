@@ -137,7 +137,8 @@ export default function HealthDeclarations() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Hälsodeklarationer</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Klinik</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Hälsodeklarationer</h1>
           <p className="text-sm text-muted-foreground">Strukturerad medicinsk historik kopplad till kundens profil.</p>
         </div>
         <Button size="sm" onClick={openCreate}><Plus className="w-4 h-4 mr-1" />Ny hälsodeklaration</Button>
@@ -146,7 +147,7 @@ export default function HealthDeclarations() {
       {loading ? (
         <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
           <HeartPulse className="mx-auto w-8 h-8 text-muted-foreground" />
           <p className="mt-3 font-medium">Inga hälsodeklarationer</p>
           <p className="mt-1 text-sm text-muted-foreground">Skapa den första för en kund.</p>
@@ -154,7 +155,7 @@ export default function HealthDeclarations() {
       ) : (
         <div className="space-y-3">
           {items.map((h) => (
-            <div key={h.id} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4">
+            <div key={h.id} className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card shadow-soft p-4">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-700"><HeartPulse className="w-4 h-4" /></div>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{h.customer_name}</p>

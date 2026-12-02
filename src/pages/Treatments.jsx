@@ -127,7 +127,8 @@ export default function Treatments() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Behandlingar</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Klinik</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Behandlingar</h1>
           <p className="text-sm text-muted-foreground">Definiera behandlingar, priser och bokningsregler.</p>
         </div>
         <Button size="sm" onClick={openCreate}><Plus className="w-4 h-4 mr-1" />Ny behandling</Button>
@@ -136,7 +137,7 @@ export default function Treatments() {
       {loading ? (
         <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
           <p className="font-medium">Inga behandlingar</p>
           <p className="mt-1 text-sm text-muted-foreground">Lägg till din första behandling.</p>
         </div>
@@ -145,7 +146,7 @@ export default function Treatments() {
           {items.map((t) => {
             const badges = ruleBadges(t);
             return (
-              <div key={t.id} className="rounded-xl border border-border bg-card p-4">
+              <div key={t.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{t.name}</p>

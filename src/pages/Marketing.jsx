@@ -79,7 +79,8 @@ function MarketingContent() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight font-heading">Marknadsföring</h1>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Tillväxt</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Marknadsföring</h1>
         <p className="text-sm text-muted-foreground">Kampanjer, rabattkoder och marknadsföringsaktiviteter.</p>
       </div>
 
@@ -92,7 +93,7 @@ function MarketingContent() {
         <TabsContent value="campaigns" className="space-y-4">
           <div className="flex justify-end"><Button size="sm" onClick={() => { setCampForm(emptyCampaign); setCampOpen(true); }}><Plus className="w-4 h-4 mr-1" />Ny kampanj</Button></div>
           {campaigns.length === 0 ? (
-            <div className="rounded-xl border border-border bg-card py-16 text-center">
+            <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
               <Megaphone className="mx-auto w-8 h-8 text-muted-foreground" />
               <p className="mt-2 font-medium">Inga kampanjer</p>
               <p className="mt-1 text-sm text-muted-foreground">Skapa din första kampanj.</p>
@@ -100,7 +101,7 @@ function MarketingContent() {
           ) : (
             <div className="space-y-3">
               {campaigns.map((c) => (
-                <div key={c.id} className="rounded-xl border border-border bg-card p-4">
+                <div key={c.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
@@ -122,7 +123,7 @@ function MarketingContent() {
         <TabsContent value="codes" className="space-y-4">
           <div className="flex justify-end"><Button size="sm" onClick={() => { setCodeForm(emptyCode); setCodeOpen(true); }}><Plus className="w-4 h-4 mr-1" />Ny rabattkod</Button></div>
           {codes.length === 0 ? (
-            <div className="rounded-xl border border-border bg-card py-16 text-center">
+            <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
               <Ticket className="mx-auto w-8 h-8 text-muted-foreground" />
               <p className="mt-2 font-medium">Inga rabattkoder</p>
               <p className="mt-1 text-sm text-muted-foreground">Skapa din första rabattkod.</p>
@@ -130,7 +131,7 @@ function MarketingContent() {
           ) : (
             <div className="space-y-2">
               {codes.map((d) => (
-                <div key={d.id} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-3">
+                <div key={d.id} className="flex items-center justify-between gap-3 rounded-2xl border border-border/70 bg-card shadow-soft p-3">
                   <div>
                     <p className="font-mono text-sm font-medium">{d.code}</p>
                     <p className="text-xs text-muted-foreground">{d.discount_value} {discountTypeLabels[d.discount_type] || "%"} rabatt

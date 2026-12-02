@@ -70,7 +70,8 @@ export default function ManagementSystem() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Ledningssystem</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Organisation</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Ledningssystem</h1>
           <p className="text-sm text-muted-foreground">Rutiner, policys, avvikelser, incidenter och patientsäkerhetsarbete.</p>
         </div>
         <Button size="sm" onClick={openCreate}><Plus className="w-4 h-4 mr-1" />Nytt dokument</Button>
@@ -87,14 +88,14 @@ export default function ManagementSystem() {
       {loading ? (
         <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
           <p className="font-medium">Inga dokument</p>
           <p className="mt-1 text-sm text-muted-foreground">Skapa rutiner, policys eller registrera en avvikelse.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {filtered.map((d) => (
-            <div key={d.id} className="rounded-xl border border-border bg-card p-4">
+            <div key={d.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">

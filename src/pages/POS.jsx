@@ -115,11 +115,12 @@ export default function POS() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight font-heading">Kassa</h1>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Ekonomi</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Kassa</h1>
         <p className="text-sm text-muted-foreground">Markera behandlingar som betalda och generera kvitton.</p>
       </div>
 
-      <div className="rounded-xl border border-border bg-card">
+      <div className="rounded-2xl border border-border/70 bg-card shadow-soft">
         <div className="border-b border-border px-5 py-4">
           <h2 className="flex items-center gap-2 font-medium"><Receipt className="w-4 h-4" />Att ta betalt</h2>
         </div>
@@ -143,7 +144,7 @@ export default function POS() {
         )}
       </div>
 
-      <div className="rounded-xl border border-border bg-card">
+      <div className="rounded-2xl border border-border/70 bg-card shadow-soft">
         <div className="border-b border-border px-5 py-4">
           <h2 className="font-medium">Betalt idag</h2>
         </div>

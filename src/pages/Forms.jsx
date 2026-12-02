@@ -240,7 +240,8 @@ export default function Forms() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Formulär</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Klinik</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Formulär</h1>
           <p className="text-sm text-muted-foreground">Skapa hälsodeklarationer och samtyckesformulär som fylls i inför behandling.</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -271,7 +272,7 @@ export default function Forms() {
         <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
       ) : tab === "templates" ? (
         templates.length === 0 ? (
-          <div className="rounded-xl border border-border bg-card py-16 text-center">
+          <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
             <p className="font-medium">Inga formulärmallar</p>
             <p className="mt-1 text-sm text-muted-foreground">Skapa din första mall för hälsodeklaration eller samtycke.</p>
           </div>
@@ -280,7 +281,7 @@ export default function Forms() {
             {templates.map((t) => {
               const qs = parseQuestions(t.questions);
               return (
-                <div key={t.id} className="rounded-xl border border-border bg-card p-4">
+                <div key={t.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
@@ -302,14 +303,14 @@ export default function Forms() {
           </div>
         )
       ) : submissions.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
           <p className="font-medium">Inga inlämningar</p>
           <p className="mt-1 text-sm text-muted-foreground">Fyll i ett formulär från mallarna för att se det här.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {submissions.map((s) => (
-            <div key={s.id} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4">
+            <div key={s.id} className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card shadow-soft p-4">
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{s.template_name} · {s.customer_name}</p>
                 <p className="truncate text-sm text-muted-foreground">{fmtDateTime(s.submitted_at)}{s.submitted_by ? ` · ${s.submitted_by}` : ""}</p>

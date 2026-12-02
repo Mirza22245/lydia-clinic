@@ -207,7 +207,8 @@ export default function Journals() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Journal</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Klinik</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Journal</h1>
           <p className="text-sm text-muted-foreground">Skriv, signera och versionshantera journalanteckningar.</p>
         </div>
         <Button size="sm" onClick={openCreate}><Plus className="w-4 h-4 mr-1" />Ny journal</Button>
@@ -231,14 +232,14 @@ export default function Journals() {
       {loading ? (
         <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
           <p className="font-medium">Inga journalanteckningar</p>
           <p className="mt-1 text-sm text-muted-foreground">Skapa din första journalanteckning.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {items.map((j) => (
-            <div key={j.id} className="rounded-xl border border-border bg-card p-4">
+            <div key={j.id} className="rounded-2xl border border-border/70 bg-card shadow-soft p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">

@@ -193,7 +193,8 @@ export default function Bookings() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Bokningar</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Klinik</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Bokningar</h1>
           <p className="text-sm text-muted-foreground">Se och hantera klinikens bokningar.</p>
         </div>
         <div className="flex items-center gap-1.5">
@@ -227,12 +228,12 @@ export default function Bookings() {
       {loading ? (
         <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card py-16 text-center">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft py-16 text-center">
           <p className="font-medium">Inga bokningar</p>
           <p className="mt-1 text-sm text-muted-foreground">{filter === "all" ? "Skapa din första bokning." : "Inget i den här vyn."}</p>
         </div>
       ) : (
-        <div className="rounded-xl border border-border bg-card divide-y divide-border">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft divide-y divide-border">
           {items.map((b) => (
             <div key={b.id} className="flex items-center gap-3 px-4 py-3">
               <div className="min-w-0 flex-1">

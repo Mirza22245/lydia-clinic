@@ -208,7 +208,7 @@ export default function PublicBooking() {
           <CheckCircle2 className={cn("mx-auto mb-4 w-12 h-12", confirmation.status === "confirmed" ? "text-emerald-500" : "text-amber-600")} />
           <h1 className="text-2xl font-semibold font-heading">{confirmation.status === "confirmed" ? "Bokning bekräftad!" : confirmation.status === "payment_verification" ? "Vi verifierar din betalning" : "Tack – din bokningsförfrågan är skickad"}</h1>
           <p className="mt-2 text-muted-foreground">{confirmation.status === "confirmed" ? "Din tid är nu bokad." : confirmation.status === "payment_verification" ? "Betalningen har skickats för verifiering. Vi skickar en bekräftelse via e-post när betalningen har kontrollerats." : "Din tid är inte bekräftad ännu. Kliniken behöver godkänna bokningen innan den blir definitiv. Du får besked via e-post."} Eventuella hälsouppgifter, formulär och samtycken behöver hanteras före behandlingen.</p>
-          <div className="mx-auto mt-6 max-w-sm rounded-xl border border-border bg-card p-5 text-left">
+          <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-border/70 bg-card shadow-soft p-5 text-left">
             <p className="font-medium">{confirmation.treatment_name}</p>
             <p className="text-sm text-muted-foreground">{fmtFull(confirmation.start_time)}</p>
             <p className="text-sm text-muted-foreground">Behandlare: {confirmation.staff_name}</p>
@@ -330,7 +330,7 @@ export default function PublicBooking() {
           <div>
             <h2 className="mb-2 font-heading text-2xl font-semibold tracking-tight sm:text-3xl">Hitta en tid som passar</h2>
             <p className="mb-5 text-sm leading-6 text-black/55">Välj datum och sedan en av de lediga tiderna.</p>
-            <div className="mb-4 rounded-xl border border-border bg-card p-3 text-sm">
+            <div className="mb-4 rounded-2xl border border-border/70 bg-card shadow-soft p-3 text-sm">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="truncate font-medium">{treatment?.name}</p>
@@ -353,7 +353,7 @@ export default function PublicBooking() {
               <div className="space-y-3">
                 <p className="text-sm text-muted-foreground">Inga lediga tider denna dag.</p>
                 {nextAvailable.length > 0 ? (
-                  <div className="rounded-xl border border-border bg-card p-3">
+                  <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-3">
                     <p className="text-sm font-medium">Nästa lediga dagar</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {nextAvailable.map((item) => (

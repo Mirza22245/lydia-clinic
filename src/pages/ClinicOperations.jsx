@@ -63,7 +63,8 @@ export default function ClinicOperations() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight font-heading">Klinikens drift & regler</h1>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Organisation</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Klinikens drift & regler</h1>
         <p className="text-sm text-muted-foreground">Alla 12 moduler är byggda som separata konfigurerbara funktioner. De är inte automatiskt aktiverade.</p>
       </div>
       <div className="flex flex-wrap gap-2">
@@ -73,7 +74,7 @@ export default function ClinicOperations() {
         <div><h2 className="font-semibold">{mod.label}</h2><p className="text-xs text-muted-foreground">{mod.entity}</p></div>
         <Button size="sm" onClick={openNew}><Plus className="mr-1 h-4 w-4" />Ny</Button>
       </div>
-      {form && <form onSubmit={save} className="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-2">
+      {form && <form onSubmit={save} className="grid gap-3 rounded-2xl border border-border/70 bg-card shadow-soft p-5 sm:grid-cols-2">
         {mod.fields.map(([key,label]) => <div key={key} className={key==="content"||key==="description"||key==="action_taken"||key==="follow_up"||key==="template"||key==="notes" ? "sm:col-span-2" : ""}>
           <Label>{label}</Label>
           {(key==="content"||key==="description"||key==="action_taken"||key==="follow_up"||key==="template"||key==="notes") ?
@@ -84,7 +85,7 @@ export default function ClinicOperations() {
         <div className="sm:col-span-2 flex justify-end gap-2"><Button type="button" variant="ghost" onClick={()=>setForm(null)}>Avbryt</Button><Button type="submit" disabled={saving}>{saving&&<Loader2 className="mr-2 h-4 w-4 animate-spin"/>}Spara</Button></div>
       </form>}
       {loading ? <div className="flex justify-center py-10"><Loader2 className="h-5 w-5 animate-spin"/></div> :
-        rows.length ? <div className="overflow-x-auto rounded-xl border border-border bg-card"><table className="w-full text-sm"><thead className="bg-secondary/40"><tr><th className="px-4 py-3 text-left">Post</th><th className="px-4 py-3 text-left">Status</th><th className="px-4 py-3 text-left">Skapad</th></tr></thead><tbody className="divide-y divide-border">{rows.map(r=><tr key={r.id}><td className="px-4 py-3">{r.name||r.treatment_name||r.equipment_name||r.product_name||r.staff_name||r.type||"Post"}</td><td className="px-4 py-3">{r.status||r.result||"—"}</td><td className="px-4 py-3">{r.created_date ? new Date(r.created_date).toLocaleDateString("sv-SE") : "—"}</td></tr>)}</tbody></table></div> :
+        rows.length ? <div className="overflow-x-auto rounded-2xl border border-border/70 bg-card shadow-soft"><table className="w-full text-sm"><thead className="bg-secondary/40"><tr><th className="px-4 py-3 text-left">Post</th><th className="px-4 py-3 text-left">Status</th><th className="px-4 py-3 text-left">Skapad</th></tr></thead><tbody className="divide-y divide-border">{rows.map(r=><tr key={r.id}><td className="px-4 py-3">{r.name||r.treatment_name||r.equipment_name||r.product_name||r.staff_name||r.type||"Post"}</td><td className="px-4 py-3">{r.status||r.result||"—"}</td><td className="px-4 py-3">{r.created_date ? new Date(r.created_date).toLocaleDateString("sv-SE") : "—"}</td></tr>)}</tbody></table></div> :
         <div className="rounded-xl border border-dashed p-10 text-center text-sm text-muted-foreground"><ShieldCheck className="mx-auto mb-2 h-6 w-6"/>Inga poster ännu.</div>}
     </div>
   );

@@ -10,7 +10,8 @@ export default function Schedule() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight font-heading">Schema & Resurser</h1>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Klinik</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Schema & Resurser</h1>
         <p className="text-sm text-muted-foreground">Hantera arbetsscheman, frånvaro, rum, resurser och väntelista.</p>
       </div>
       <Tabs defaultValue="schedule">

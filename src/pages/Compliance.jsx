@@ -64,7 +64,8 @@ export default function Compliance() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight font-heading">Säkerhet & Compliance</h1>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Organisation</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Säkerhet & Compliance</h1>
         <p className="text-sm text-muted-foreground">Utrustning, kompetens och återkommande säkerhetskontroller för kliniken.</p>
       </div>
 
@@ -78,7 +79,7 @@ export default function Compliance() {
       {tab === "checks" && <Table title="Kontroller" headers={["Utrustning", "Kontroll", "Datum", "Nästa", "Resultat"]} rows={checks.map(x => [x.equipment_name, x.check_type, x.check_date, x.next_check_date, x.result])} />}
 
       {form && (
-        <div className="rounded-xl border border-border bg-card p-5">
+        <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
           <h2 className="font-semibold">{form.type === "equipment" ? "Ny utrustning" : form.type === "qualification" ? "Ny kompetens" : "Ny säkerhetskontroll"}</h2>
           <form onSubmit={save} className="mt-4 grid gap-3 sm:grid-cols-2">
             {form.type === "equipment" && <>
@@ -123,6 +124,6 @@ function Field({label,value,onChange,type="text",required=false}) {
   return <div><Label>{label}</Label><Input type={type} value={value||""} onChange={e=>onChange(e.target.value)} required={required}/></div>;
 }
 function Table({title,headers,rows}) {
-  return <div className="overflow-x-auto rounded-xl border border-border bg-card"><table className="w-full text-sm"><thead className="bg-secondary/40"><tr>{headers.map(h=><th key={h} className="px-4 py-3 text-left font-medium">{h}</th>)}</tr></thead><tbody className="divide-y divide-border">{rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j} className="px-4 py-3">{v||"—"}</td>)}</tr>)}</tbody></table></div>;
+  return <div className="overflow-x-auto rounded-2xl border border-border/70 bg-card shadow-soft"><table className="w-full text-sm"><thead className="bg-secondary/40"><tr>{headers.map(h=><th key={h} className="px-4 py-3 text-left font-medium">{h}</th>)}</tr></thead><tbody className="divide-y divide-border">{rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j} className="px-4 py-3">{v||"—"}</td>)}</tr>)}</tbody></table></div>;
 }
 function Empty() { return <div className="rounded-xl border border-dashed p-10 text-center text-sm text-muted-foreground"><ShieldCheck className="mx-auto mb-2 h-6 w-6" />Inga poster ännu.</div>; }

@@ -107,7 +107,8 @@ export default function Reports() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight font-heading">Rapporter</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Ekonomi</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight font-heading">Rapporter</h1>
           <p className="text-sm text-muted-foreground">Intäkter, bokningar och kundstatistik per period.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -139,7 +140,7 @@ export default function Reports() {
             {kpis.map((k) => {
               const Icon = k.icon;
               return (
-                <div key={k.label} className="rounded-xl border border-border bg-card p-5">
+                <div key={k.label} className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary"><Icon className="w-5 h-5" /></div>
                   <p className="mt-3 text-sm text-muted-foreground">{k.label}</p>
                   <p className="mt-1 text-xl font-semibold font-heading">{k.value}</p>
@@ -149,7 +150,7 @@ export default function Reports() {
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-border bg-card p-5">
+            <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
               <h2 className="mb-4 font-medium">Intäkt per behandling</h2>
               {(data?.revByTreatment || []).length === 0 ? (
                 <p className="py-10 text-center text-sm text-muted-foreground">Ingen intäkt under perioden.</p>
@@ -166,7 +167,7 @@ export default function Reports() {
               )}
             </div>
 
-            <div className="rounded-xl border border-border bg-card p-5">
+            <div className="rounded-2xl border border-border/70 bg-card shadow-soft p-5">
               <h2 className="mb-4 font-medium">Bokningar per status</h2>
               <ResponsiveContainer width="100%" height={280}>
                 <BarChart data={Object.entries(data?.statusMap || {}).map(([k, v]) => ({ name: statusLabel(k), count: v, key: k }))}>
@@ -182,7 +183,7 @@ export default function Reports() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-border bg-card">
+          <div className="rounded-2xl border border-border/70 bg-card shadow-soft">
             <div className="border-b border-border px-5 py-4"><h2 className="font-medium">Bokningar per behandlare</h2></div>
             <div className="divide-y divide-border">
               {(data?.byStaff || []).length === 0 ? (
