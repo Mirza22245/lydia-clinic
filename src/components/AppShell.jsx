@@ -79,8 +79,8 @@ function NavItem({ item, active, onClick }) {
       className={cn(
         "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
         active
-          ? "bg-primary text-primary-foreground shadow-soft"
-          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          ? "bg-[hsl(38,35%,92%)] text-[hsl(28,12%,20%)] shadow-[inset_3px_0_0_hsl(35,34%,62%)]"
+          : "text-muted-foreground hover:bg-[hsl(38,30%,96%)] hover:text-foreground"
       )}
     >
       <Icon className="h-4 w-4 shrink-0" />
@@ -128,7 +128,7 @@ export default function AppShell() {
 
   return (
     <div className="min-h-screen bg-background">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-border/70 bg-card md:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-[hsl(36,20%,88%)] bg-[hsl(42,30%,98%)] md:flex">
         <div className="flex items-center gap-3 px-6 pb-5 pt-6">
           <BrandMark />
           <div className="min-w-0">
@@ -254,8 +254,8 @@ export default function AppShell() {
         </div>
       </div>
 
-      <main className="md:pl-[264px]">
-        <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
+      <main className="min-h-screen md:pl-[264px]">
+        <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
           <Outlet />
         </div>
       </main>
